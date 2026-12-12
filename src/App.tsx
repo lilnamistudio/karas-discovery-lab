@@ -3,7 +3,6 @@ import {
   Atom,
   Brain,
   Compass,
-  FlaskConical,
   Gamepad2,
   Rocket,
   Sparkles,
