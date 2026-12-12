@@ -1,109 +1,91 @@
-import { useState } from "react";
-import {
-  Atom,
-  Brain,
-  Compass,
-  Gamepad2,
-  Rocket,
-  Sparkles,
-  Star,
-  Trophy,
-  Heart,
-  Menu,
-  X,
-} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 
-const zones = [
-  { title: "Chemistry Island", subtitle: "Mix, build, and discover atoms", icon: Atom, tone: "blue", tag: "LAB TIME" },
-  { title: "AI Galaxy", subtitle: "Meet the world of artificial intelligence", icon: Sparkles, tone: "yellow", tag: "NEW IDEAS" },
-  { title: "Science Universe", subtitle: "Explore space, nature, and more", icon: Rocket, tone: "ice", tag: "EXPLORE" },
-  { title: "Football Arena", subtitle: "Skills, tactics, and Persib fun", icon: Trophy, tone: "cream", tag: "KICK OFF" },
-  { title: "Mystery Forest", subtitle: "Solve clues and curious puzzles", icon: Brain, tone: "yellow", tag: "MYSTERY" },
-  { title: "Imagination Planet", subtitle: "Dream it, make it, try it", icon: Gamepad2, tone: "blue", tag: "CREATE" },
+type Page = "home" | "explore" | "journal" | "passport" | "memories" | "auntie" | "mood" | "base";
+type Photo = { id: number; src: string; caption: string; date: string };
+type Entry = { id: number; mood: string; text: string; date: string };
+const worlds = [
+  { name: "Chemistry Island", id: "Pulau Kimia", icon: "🧪", desc: "Kenali atom, unsur, dan molekul / Discover atoms, elements & molecules", color: "ice", missions: ["Atom Detective / Detektif Atom", "Build a Water Molecule / Rakit Molekul Air", "Element Mystery / Misteri Unsur"] },
+  { name: "AI Galaxy", id: "Galaksi AI", icon: "🤖", desc: "Meet artificial intelligence / Kenalan dengan kecerdasan buatan", color: "lav", missions: ["Meet a Robot / Kenalan dengan Robot", "Train the Robot / Latih Robot", "Can AI Be Wrong? / Bisakah AI Salah?"] },
+  { name: "Science Universe", id: "Alam Semesta Sains", icon: "🌍", desc: "Space, nature & the human body / Antariksa, alam & tubuh manusia", color: "green", missions: ["Space Trip / Perjalanan Antariksa", "Animal Superpowers / Kekuatan Hewan", "Human Body / Tubuh Manusia"] },
+  { name: "Football Arena", id: "Arena Sepak Bola", icon: "⚽", desc: "Skills, tactics & teamwork / Skill, taktik & kerja sama", color: "yellow", missions: ["Football Rules / Aturan Bola", "Dream Team / Tim Impian", "Tactics Challenge / Tantangan Taktik"] },
+  { name: "Mystery Forest", id: "Hutan Misteri", icon: "🔎", desc: "Solve clues & curious puzzles / Pecahkan teka-teki", color: "green", missions: ["Missing Star / Bintang Hilang", "Secret Tracks / Jejak Rahasia", "Master Detective / Detektif Hebat"] },
+  { name: "Imagination Planet", id: "Planet Imajinasi", icon: "🚀", desc: "Imagine, create & invent / Berimajinasi dan mencipta", color: "pink", missions: ["What If? / Bagaimana Jika?", "Create a Planet / Ciptakan Planet", "Future Inventor / Penemu Masa Depan"] },
 ];
-
+const moods = [
+  { name: "Senang / Happy", emoji: "☀️", notes: ["Yeay! Rayakan hal kecil yang membuatmu tersenyum. / Celebrate your little happy moments!", "Kenapa teddy bear tidak makan dessert? Karena sudah stuffed! 😂", "Apa hal terbaik hari ini? Simpan sebagai kenangan kecil."] },
+  { name: "Sedih / Sad", emoji: "🌧️", notes: ["Nggak apa-apa kalau hari ini terasa berat. Kamu tetap disayangi. / It's okay to have a hard day. You are loved.", "Kenapa buku matematika sedih? Karena punya banyak masalah! 😂", "Kamu boleh menangis. Kamu tidak harus pura-pura baik-baik saja. — Auntie ♡"] },
+  { name: "Semangat / Excited", emoji: "⭐", notes: ["Energi petualangmu menyala! / Your explorer energy is shining!", "Tahukah kamu? Gurita punya tiga jantung! / An octopus has three hearts!", "Mission: ciptakan planet baru dan beri nama! / Create a new planet!"] },
+  { name: "Lelah / Tired", emoji: "🌙", notes: ["Istirahat juga bagian dari bertumbuh. / Rest is part of growing.", "Cerita mini: bintang kecil menemukan jalan pulang saat malam tiba...", "Hari ini nggak perlu misi. Istirahat dulu, ya. — Auntie ♡"] },
+  { name: "Khawatir / Worried", emoji: "💭", notes: ["Kamu nggak harus menyelesaikan semuanya hari ini. / One small step is enough.", "Tarik napas pelan. Kamu boleh meminta bantuan orang dewasa yang dipercaya.", "Kalau ada hal yang terasa berat, kamu boleh cerita kepada orang yang kamu percaya."] },
+  { name: "Butuh peluk / Need a hug", emoji: "🤗", notes: ["Auntie kirim pelukan paling besar untukmu! / Sending you the biggest hug!", "Bayangkan Auntie sedang memelukmu erat sekali. 🤗", "Auntie kangen waktu bermain dan mendongeng bersama Kara. — Auntie ♡"] },
+];
+const letter = [
+  "Hai, Kara sayang!",
+  "Auntie membuat hadiah kecil ini khusus untuk Kara. Ini adalah tempat kecil untuk belajar hal baru, bermain, bertanya, dan menemukan banyak hal menarik. Auntie ingin Kara punya ruang untuk menjelajahi hal-hal yang membuatnya penasaran.",
+  "Auntie suka sekali mendengar semua pertanyaan Kara, bahkan pertanyaan-pertanyaan random yang kadang muncul tiba-tiba. Pertanyaan Kara sering membuat Auntie ikut berpikir dan belajar hal baru juga. Jadi, jangan pernah berhenti bertanya dan penasaran, ya!",
+  "Kara nggak harus selalu jadi yang paling pintar, selalu menang, atau selalu berhasil. Nggak apa-apa kalau salah, gagal, bingung, atau perlu mencoba berkali-kali. Belajar pelan-pelan juga tetap belajar. Yang penting Kara terus mencoba dan menikmati prosesnya.",
+  "Auntie berharap Kara tumbuh menjadi anak yang baik hati, berani, dan selalu punya rasa ingin tahu. Semoga suatu hari nanti Kara bisa melihat kembali perjalanan kecilnya dan merasa bangga karena sudah terus bertumbuh — bukan karena harus lebih hebat dari orang lain.",
+  "Auntie kangen waktu kita bermain bersama dan waktu Auntie mendongeng sebelum tidur. Semoga kalau nanti kita bertemu lagi, kita bisa punya waktu seperti itu lagi, ya. Auntie ingin mendengar cerita-cerita baru dari Kara, bermain bersama, dan tentunya mendongeng sebelum tidur lagi. Maybe this time, Kara will have a new story to tell Auntie too!",
+  "Mungkin Auntie nggak selalu bisa berada dekat Kara, tapi Auntie selalu mendoakan Kara. Semoga Allah selalu menjaga Kara, memberi kesehatan, ilmu yang bermanfaat, hati yang baik, teman-teman yang baik, dan masa depan yang indah.",
+  "Jangan buru-buru besar, ya. Nikmati masa kecil Kara, bermainlah, tertawalah, belajar hal baru, dan simpan banyak cerita indah. You don't have to rush. Just enjoy being you."
+];
+const facts = ["Satu hari di Venus lebih lama daripada satu tahunnya! / A day on Venus is longer than its year!", "Gurita punya tiga jantung! / Octopuses have three hearts!", "Lebah bisa mengenali pola wajah! / Bees can recognize face patterns!", "Ada bintang yang ukurannya jauh lebih besar daripada Matahari! / Some stars are much bigger than our Sun!"];
+function read<T,>(key: string, fallback: T): T { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) as T : fallback; } catch { return fallback; } }
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeZone, setActiveZone] = useState<string | null>(null);
-
-  return (
-    <div className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#home" aria-label="Kara's Discovery Lab home">
-          <span className="brand-mark"><Atom size={22} /></span>
-          <span>KARA'S <b>DISCOVERY LAB</b></span>
-        </a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <a href="#worlds" onClick={() => setMenuOpen(false)}>Explore</a>
-          <a href="#passport" onClick={() => setMenuOpen(false)}>Passport</a>
-          <a href="#auntie" onClick={() => setMenuOpen(false)}>From Auntie</a>
-        </nav>
-        <div className="top-stars"><Star size={16} fill="currentColor" /> Little Explorer</div>
-      </header>
-
-      <main id="home">
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="eyebrow"><Sparkles size={15} /> YOUR VERY OWN ADVENTURE STARTS HERE</div>
-            <h1>Hey, Kara!<br /><span>Ready to explore?</span></h1>
-            <p className="hero-lead">A little place for your big questions, bright ideas, and amazing discoveries.</p>
-            <p className="hero-translation">Tempat kecil untuk pertanyaan besar dan petualangan seru Kara.</p>
-            <a className="primary-button" href="#worlds">Let's explore <Compass size={18} /></a>
-          </div>
-          <div className="hero-art" aria-label="Illustration of a little science explorer">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="planet planet-one" />
-            <div className="planet planet-two" />
-            <div className="hero-card">
-              <div className="astronaut">🧑🏻‍🔬</div>
-              <div className="hero-card-label">KARA THE EXPLORER</div>
-            </div>
-            <span className="float-star star-a">✦</span><span className="float-star star-b">✧</span>
-            <span className="float-star star-c">✦</span>
-          </div>
-          <div className="hero-bottom-note"><Heart size={15} fill="currentColor" /> Made with love by Auntie</div>
-        </section>
-
-        <section className="daily-card">
-          <div className="daily-icon"><Sparkles size={23} /></div>
-          <div><span className="section-kicker">TODAY'S LITTLE CURIOSITY</span><h2>Did you know?</h2><p>An octopus has three hearts. Two help pump blood to the gills, and one pumps it to the rest of the body!</p></div>
-          <div className="daily-doodle">🐙</div>
-        </section>
-
-        <section className="world-section" id="worlds">
-          <div className="section-heading"><div><span className="section-kicker">PICK YOUR NEXT ADVENTURE</span><h2>The Discovery Universe</h2><p>Six worlds. Endless things to discover.</p></div><span className="heading-sparkle">✦</span></div>
-          <div className="zone-grid">
-            {zones.map((zone) => {
-              const Icon = zone.icon;
-              return (
-                <button className={`zone-card ${zone.tone} ${activeZone === zone.title ? "selected" : ""}`} key={zone.title} onClick={() => setActiveZone(zone.title)}>
-                  <span className="zone-tag">{zone.tag}</span>
-                  <span className="zone-icon"><Icon size={27} /></span>
-                  <strong>{zone.title}</strong>
-                  <span className="zone-subtitle">{zone.subtitle}</span>
-                  <span className="zone-arrow">↗</span>
-                </button>
-              );
-            })}
-          </div>
-          {activeZone && <div className="selection-note"><Sparkles size={17} /> <b>{activeZone}</b> is ready for your next mission. More adventures are coming soon!</div>}
-        </section>
-
-        <section className="passport" id="passport">
-          <div className="passport-copy"><span className="section-kicker">YOUR ADVENTURE RECORD</span><h2>Explorer Passport</h2><p>Every question is a new discovery. Collect stars as you learn, explore, and play.</p><span className="passport-chip"><Star size={14} fill="currentColor" /> Your journey starts at zero — and that's exciting!</span></div>
-          <div className="passport-stamp"><Compass size={34} /><b>EXPLORER</b><span>PASSPORT</span><Star size={15} fill="currentColor" /></div>
-        </section>
-
-        <section className="auntie-note" id="auntie"><div className="note-heart"><Heart fill="currentColor" /></div><div><span className="section-kicker">A LITTLE NOTE FOR YOU</span><h2>From Auntie, with love 💙</h2><p>Keep asking questions, Kara. The world is full of wonderful things waiting for you to discover. You don't have to know everything — just keep being curious.</p><b>Always cheering for you, Your Auntie ♡</b></div></section>
-      </main>
-
-      <footer><span>✦ KARA'S DISCOVERY LAB</span><span>LITTLE SCIENTIST, LITTLE EXPLORER</span></footer>
-    </div>
-  );
+  const [page, setPage] = useState<Page>("home");
+  const [xp, setXp] = useState(() => read("kara-xp", 0));
+  const [coins, setCoins] = useState(() => read("kara-coins", 0));
+  const [done, setDone] = useState<string[]>(() => read("kara-done", []));
+  const [decor, setDecor] = useState<string[]>(() => read("kara-decor", []));
+  const [fact, setFact] = useState(facts[0]);
+  const [selectedMood, setSelectedMood] = useState(0);
+  const [moodNote, setMoodNote] = useState(0);
+  const [diary, setDiary] = useState("");
+  const [entries, setEntries] = useState<Entry[]>(() => read("kara-journal", []));
+  const [photos, setPhotos] = useState<Photo[]>(() => read("kara-photos", []));
+  const [caption, setCaption] = useState("");
+  const [photoDate, setPhotoDate] = useState(new Date().toISOString().slice(0, 10));
+  const [mission, setMission] = useState<{world:number; index:number} | null>(null);
+  const [atom, setAtom] = useState({p:0,n:0,e:0});
+  const [letterOpen, setLetterOpen] = useState(() => !localStorage.getItem("kara-letter-seen"));
+  const [treasure, setTreasure] = useState("");
+  useEffect(() => { localStorage.setItem("kara-xp", JSON.stringify(xp)); }, [xp]);
+  useEffect(() => { localStorage.setItem("kara-coins", JSON.stringify(coins)); }, [coins]);
+  useEffect(() => { localStorage.setItem("kara-done", JSON.stringify(done)); }, [done]);
+  useEffect(() => { localStorage.setItem("kara-decor", JSON.stringify(decor)); }, [decor]);
+  useEffect(() => { localStorage.setItem("kara-journal", JSON.stringify(entries)); }, [entries]);
+  useEffect(() => { try { localStorage.setItem("kara-photos", JSON.stringify(photos)); } catch { /* local photo storage can fill up */ } }, [photos]);
+  const level = 1 + Math.floor(xp / 200);
+  const currentMood = moods[selectedMood];
+  const world = mission ? worlds[mission.world] : null;
+  const currentMission = mission && world ? world.missions[mission.index] : "";
+  const atomTarget = useMemo(() => [{name:"Hidrogen / Hydrogen",p:1,n:0,e:1},{name:"Helium / Helium",p:2,n:2,e:2},{name:"Karbon / Carbon",p:6,n:6,e:6},{name:"Oksigen / Oxygen",p:8,n:8,e:8},{name:"Nitrogen / Nitrogen",p:7,n:7,e:7}][(mission?.index ?? 0)%5], [mission]);
+  function go(p:Page) { setPage(p); setMission(null); }
+  function startMission(w:number,i:number) { setMission({world:w,index:i}); setAtom({p:0,n:0,e:0}); setPage("explore"); }
+  function finishMission() { if (!mission) return; const key = mission.world+"-"+mission.index; if (!done.includes(key)) { setDone([...done,key]); setXp(xp+20); setCoins(coins+5); } setMission(null); setPage("explore"); }
+  function saveDiary() { if (!diary.trim()) return; setEntries([{id:Date.now(),mood:currentMood.name,text:diary.trim(),date:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})},...entries].slice(0,50)); setDiary(""); }
+  function uploadPhoto(file?:File) { if (!file || !file.type.startsWith("image/")) return; const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { const scale = Math.min(1,1000/Math.max(img.width,img.height)); const c = document.createElement("canvas"); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale); c.getContext("2d")?.drawImage(img,0,0,c.width,c.height); const src=c.toDataURL("image/jpeg",.72); setPhotos([{id:Date.now(),src,caption:caption.trim()||"Kenangan bersama Auntie / A memory with Auntie",date:photoDate},...photos].slice(0,10)); setCaption(""); }; img.src=String(reader.result); }; reader.readAsDataURL(file); }
+  function claimTreasure() { const gifts=["Kamu menemukan stiker Curious Mind! / You found a Curious Mind sticker! ⭐","Pesan dari Auntie: Teruslah bertanya dan menemukan hal baru! / Keep asking questions! 💙","Bonus 5 koin! / 5 bonus coins! 🪙"]; const g=gifts[Math.floor(Math.random()*gifts.length)]; setTreasure(g); if(g.includes("koin")) setCoins(coins+5); }
+  const nav: {id:Page;icon:string;idText:string;en:string}[] = [{id:"home",icon:"🏠",idText:"Beranda",en:"Home"},{id:"explore",icon:"🗺️",idText:"Jelajah",en:"Explore"},{id:"journal",icon:"📔",idText:"Diary",en:"Journal"},{id:"passport",icon:"🏅",idText:"Paspor",en:"Passport"},{id:"memories",icon:"📸",idText:"Kenangan",en:"Memories"},{id:"auntie",icon:"💌",idText:"Dari Auntie",en:"From Auntie"}];
+  return <div className="app-shell">
+    <header className="topbar"><div><div className="brand">⚛ KARA'S DISCOVERY LAB</div><div className="tag">LITTLE SCIENTIST, LITTLE EXPLORER</div></div><div className="stats"><span>⭐ {xp} XP</span><span>🪙 {coins}</span><span>LEVEL {level}</span></div></header>
+    <main>
+      {page==="home" && <><section className="hero"><div><div className="kicker">YOUR VERY OWN ADVENTURE STARTS HERE</div><h1>Hai, Kara! / Hey, Kara! 👋</h1><p>Siap menemukan hal menakjubkan? / Ready for amazing discoveries?</p><button onClick={()=>go("explore")}>Mulai menjelajah / Let's explore →</button></div><div className="mascot">🧑🏻‍🔬</div></section>
+        <section className="panel blue"><div className="kicker">TODAY'S LITTLE CURIOSITY / RASA INGIN TAHU HARI INI</div><h2>Did you know? / Tahukah kamu?</h2><p>{fact}</p><button className="secondary" onClick={()=>setFact(facts[Math.floor(Math.random()*facts.length)])}>Fakta lainnya / Another fact ↻</button></section>
+        <h2>The Discovery Universe / Dunia Penjelajahan</h2><div className="grid">{worlds.slice(0,4).map((w,i)=><button key={w.name} className={"world-card "+w.color} onClick={()=>go("explore")}><span>{w.icon}</span><b>{w.name}</b><small>{w.desc}</small></button>)}</div>
+        <div className="grid two" style={{marginTop:12}}><button className="feature-card yellow" onClick={()=>go("base")}>🏡<b>Markas Penjelajah / My Explorer Base</b><small>Hias ruang kecil milikmu / Decorate your base</small></button><button className="feature-card pink" onClick={()=>go("journal")}>💙<b>Ruang Perasaan / Mood Corner</b><small>Semua perasaan boleh hadir / Every feeling belongs</small></button></div>
+        <button className="feature-card blue full" onClick={()=>go("memories")}>📸 Our Little Memories / Kenangan Kita — foto dan cerita bersama Auntie</button>
+      </>}
+      {page==="explore" && <><div className="page-heading"><div className="kicker">THE DISCOVERY UNIVERSE</div><h1>Choose your world / Pilih duniamu 🗺️</h1><p>Semua dunia terbuka untuk dijelajahi / All worlds are open!</p></div>{mission && world ? <section className="panel"><button className="secondary" onClick={()=>setMission(null)}>← Kembali / Back</button><div className="big-emoji">{world.icon}</div><div className="kicker">MISSION {mission.index+1} / MISI {mission.index+1}</div><h2>{currentMission}</h2>{mission.world===0 && mission.index===0 ? <><p>Atom tersusun dari proton (+), neutron (●), dan elektron (−). Susun partikel untuk membuat unsur target! / Build the target atom.</p><div className="challenge">Target: <b>{atomTarget.name}</b> · Proton {atomTarget.p} · Neutron {atomTarget.n} · Electron {atomTarget.e}</div><div className="particle-row">{Array.from({length:atom.p},(_,i)=><span className="proton" key={"p"+i}>+</span>)}{Array.from({length:atom.n},(_,i)=><span className="neutron" key={"n"+i}>●</span>)}{Array.from({length:atom.e},(_,i)=><span className="electron" key={"e"+i}>−</span>)}</div><div className="grid three">{(["p","n","e"] as const).map((k)=><div className="panel particle-control" key={k}><b>{k==="p"?"Proton (+)":k==="n"?"Neutron (●)":"Electron (−)"}</b><h2>{atom[k]}</h2><button className="secondary" onClick={()=>setAtom({...atom,[k]:Math.max(0,atom[k]-1)})}>−</button> <button onClick={()=>setAtom({...atom,[k]:Math.min(12,atom[k]+1)})}>+</button></div>)}</div><button onClick={()=>atom.p===atomTarget.p&&atom.n===atomTarget.n&&atom.e===atomTarget.e?finishMission():setTreasure("Belum tepat! Coba periksa jumlah partikel lagi. / Not quite. Try again! 💪")}>Periksa atom / Check my atom</button>{treasure && <p className="feedback">{treasure}</p>}</> : <><p>{world.desc}. Yuk, pelajari sedikit demi sedikit, lalu coba tantangannya! / Learn a little, then try the challenge.</p><div className="panel blue"><h3>Did you know? / Tahukah kamu?</h3><p>{mission.world===1?"AI belajar mengenali pola dari banyak contoh, tetapi AI juga bisa salah. / AI learns patterns but can make mistakes.":mission.world===3?"Satu tim sepak bola biasanya punya sebelas pemain di lapangan. / A football team usually has eleven players on the field.":"Setiap pertanyaan bisa menjadi awal penemuan baru. / Every question can start a new discovery."}</p></div><div className="choice-row"><button onClick={finishMission}>Aku sudah belajar! / I learned something! +20 XP</button><button className="secondary" onClick={()=>setMission(null)}>Kembali ke dunia / Back to worlds</button></div></>}</section> : <div className="grid">{worlds.map((w,i)=><article className={"world-card "+w.color} key={w.name}><span>{w.icon}</span><b>{w.name}</b><small>{w.id} · {w.desc}</small><div className="mission-list">{w.missions.map((m,j)=><button key={m} className="secondary mission-button" onClick={()=>startMission(i,j)}>{done.includes(i+"-"+j)?"✓ ":""}{m} →</button>)}</div></article>)}</div>}</>}
+      {page==="journal" && <><div className="page-heading"><div className="kicker">A LITTLE PLACE FOR YOUR FEELINGS</div><h1>Mood Corner / Ruang Perasaan 💙</h1><p>Semua perasaan boleh hadir di sini. / Every feeling is welcome.</p></div><div className="mood-grid">{moods.map((m,i)=><button className={selectedMood===i?"mood-choice selected":"mood-choice"} key={m.name} onClick={()=>{setSelectedMood(i);setMoodNote(0)}}>{m.emoji}<b>{m.name}</b></button>)}</div><section className="panel blue"><div className="kicker">A LITTLE NOTE FOR YOU</div><h2>{currentMood.emoji} Something for you / Sesuatu untukmu</h2><p>{currentMood.notes[moodNote%currentMood.notes.length]}</p><button onClick={()=>setMoodNote(moodNote+1)}>Another One! / Satu lagi ↻</button></section><section className="panel"><div className="kicker">MY LITTLE JOURNAL / DIARIKU</div><h2>Why are you feeling this way? / Kenapa kamu merasa begini?</h2><p className="muted">Kalau kamu mau, ceritakan sedikit. Tidak harus panjang. / Write a little if you want. No pressure.</p><textarea value={diary} onChange={e=>setDiary(e.target.value)} placeholder="Hari ini aku merasa... / Today I feel..." rows={4}/><button onClick={saveDiary} disabled={!diary.trim()}>Simpan diary / Save journal</button><div className="private-note">🔒 Catatan ini milik Kara. Auntie tidak otomatis bisa membacanya. / This journal is private.</div><h3>Catatan sebelumnya / Past entries</h3>{entries.slice(0,5).map(e=><div className="entry" key={e.id}><b>{e.mood} · {e.date}</b><p>{e.text}</p></div>)}</section></>}
+      {page==="passport" && <><div className="page-heading"><div className="kicker">YOUR ADVENTURE RECORD</div><h1>Explorer Passport / Paspor Penjelajah 🏅</h1><p>Setiap penemuan meninggalkan jejak / Every discovery leaves a mark.</p></div><section className="panel blue"><h2>⭐ {xp} XP · LEVEL {level}</h2><p>🪙 {coins} coins / koin</p><div className="progress"><span style={{width:(xp%200)/2+"%"}}/></div></section>{worlds.map((w,i)=><div className="entry row" key={w.name}><b>{w.icon} {w.name}</b><span>{w.missions.filter((_,j)=>done.includes(i+"-"+j)).length}/3 missions</span></div>)}<h2>Badges / Lencana</h2><div className="panel">{done.length>=1?"🔬 Curious Mind":"🔒 Curious Mind"} · {done.length>=3?"⭐ Mission Explorer":"🔒 Mission Explorer"}</div></>}
+      {page==="memories" && <><div className="page-heading"><div className="kicker">OUR LITTLE MEMORIES</div><h1>Album Kenangan / Memory Album 📸</h1><p>Foto kecil, cerita besar / Little photos, big memories.</p></div><section className="panel blue"><h2>Tambah foto / Add a photo</h2><label className="upload-button">📷 Pilih foto / Choose photo<input type="file" accept="image/*" onChange={e=>uploadPhoto(e.target.files?.[0])}/></label><input value={caption} onChange={e=>setCaption(e.target.value)} placeholder="Ceritakan kenangannya / Add a caption"/><label className="muted">Tanggal / Date</label><input type="date" value={photoDate} onChange={e=>setPhotoDate(e.target.value)}/><p className="private-note">Foto versi uji coba tersimpan di browser ini saja. Sinkronisasi HP dan PC menyusul setelah Cloud Storage aktif. / Local preview only; cloud sync comes next.</p></section><div className="photo-grid">{photos.map(p=><article className="photo-card" key={p.id}><img src={p.src} alt="Kara memory"/><b>{p.caption}</b><small>{p.date}</small><button className="secondary" onClick={()=>setPhotos(photos.filter(x=>x.id!==p.id))}>Hapus / Delete</button></article>)}</div>{photos.length===0&&<div className="panel">📷 Album masih kosong / Your album is waiting for its first memory.</div>}</>}
+      {page==="base" && <><div className="page-heading"><div className="kicker">YOUR PERSONAL SPACE</div><h1>My Little Explorer Base / Markas Penjelajah 🏡</h1><p>Hias markas kecilmu / Decorate your own base.</p></div><section className="panel blue"><div className="big-emoji">🔭 🪴 🏆</div><h2>Laboratorium Kara / Kara's Lab</h2><p>{decor.length?decor.join(" · "):"Belum ada dekorasi / No decorations yet"}</p></section><div className="grid two">{[["🚀","Stiker roket / Rocket sticker",10],["🪐","Lampu planet / Planet lamp",15],["🧪","Rak sains / Science shelf",20],["🏆","Piala emas / Golden trophy",25]].map(([emoji,name,cost])=><button className="feature-card yellow" key={String(name)} disabled={decor.includes(String(name))||coins<Number(cost)} onClick={()=>{setCoins(coins-Number(cost));setDecor([...decor,String(name)])}}>{emoji}<b>{name}</b><small>{cost} coins / koin</small></button>)}</div></>}
+      {page==="auntie" && <><div className="page-heading"><div className="kicker">A LITTLE PLACE FROM AUNTIE</div><h1>From Auntie / Dari Auntie 💌</h1><p>A little box full of love, wishes, and memories.</p></div><section className="panel letter-card"><div className="big-emoji">💌</div><h2>To My Sweet Kara — Happy Birthday, my little explorer!</h2>{letter.map((p,i)=><p key={i}>{p}</p>)}<p><b>Auntie loves you, always. Happy birthday, Kara. Auntie is always cheering for you! 💙</b></p><p>With all my love and prayers,<br/>Your Auntie ♡</p></section><div className="grid two"><button className="feature-card yellow" onClick={()=>setLetterOpen(true)}>🎁<b>A Little Box of Love</b><small>Open your special gift / Buka hadiahmu</small></button><button className="feature-card pink" onClick={()=>setTreasure("Auntie's secret message: You are loved, always. 💙")}>💌<b>Secret Message / Pesan Rahasia</b><small>{treasure||"A little surprise from Auntie"}</small></button></div><div className="panel"><h3>Open When Letters / Surat Saat...</h3><details><summary>When you miss Auntie / Saat kangen Auntie</summary><p>Auntie juga kangen Kara. Ingat ya, jarak tidak membuat doa dan sayang Auntie berkurang. 💙</p></details><details><summary>When you feel unsure / Saat ragu</summary><p>Pelan-pelan saja. Kamu tidak harus tahu semua jawabannya hari ini.</p></details><details><summary>When you need a hug / Saat butuh peluk</summary><p>Anggap ini pelukan hangat dari Auntie. You are loved.</p></details></div></>}
+    </main>
+    <nav className="bottom-nav">{nav.map(n=><button key={n.id} className={page===n.id?"active":""} onClick={()=>go(n.id)}><span>{n.icon}</span><b>{n.idText}</b><small>{n.en}</small></button>)}</nav>
+    {letterOpen&&<div className="modal"><div className="modal-card"><div className="big-emoji">💙💌</div><div className="kicker">A LITTLE GIFT FROM AUNTIE</div><h2>To My Sweet Kara — Happy Birthday!</h2>{letter.slice(0,3).map((p,i)=><p key={i}>{p}</p>)}<button onClick={()=>{setLetterOpen(false);localStorage.setItem("kara-letter-seen","yes")}}>Buka hadiahku / Start exploring →</button></div></div>}
+    {treasure&&<div className="toast" onClick={()=>setTreasure("")}>{treasure} · Tap to close</div>}
+  </div>;
 }
-
 export default App;
