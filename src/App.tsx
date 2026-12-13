@@ -206,7 +206,7 @@ function App() {
 {footballFeedback&&<div className="football-feedback">{footballFeedback}</div>}
 {footballSolved&&<button data-sound="custom" onClick={()=>{if(footballStep===2){finishMission();}else{setFootballStep(footballStep+1);setFootballPasses([]);setFootballFeedback("");setFootballSolved(false);}}}>{footballStep===2?"Selesaikan misi & ambil hadiah! (+20 XP · +5 coins) 🏆":"Babak berikutnya →"}</button>}
 </> : <div className="football-win"><div className="big-emoji">⚽🏆</div><h3>Hat-trick strategi!</h3><p>Kara berhasil membaca posisi teman, mencari ruang kosong, dan membangun serangan tim sampai mencetak gol!</p><button data-sound="custom" onClick={finishMission}>Selesaikan misi & ambil hadiah! (+20 XP · +5 coins)</button></div>}
-</section> : {mission.world===2 && mission.index===0 ? 
+</section> : mission.world===2 && mission.index===0 ? 
 <section className="space-game">
 <div className="kicker">STEER • SCAN • EXPLORE</div>
 <h3>🚀 Space Rescue Mission!</h3>
