@@ -84,6 +84,10 @@ function App() {
   const [footballPasses, setFootballPasses] = useState<string[]>([]);
   const [footballFeedback, setFootballFeedback] = useState("");
   const [footballSolved, setFootballSolved] = useState(false);
+  const [aiCase, setAiCase] = useState(0);
+  const [aiChoice, setAiChoice] = useState("");
+  const [aiFeedback, setAiFeedback] = useState("");
+  const [aiSolved, setAiSolved] = useState(false);
   const [letterDraft, setLetterDraft] = useState("");
   const [letterTitle, setLetterTitle] = useState("");
   const [auntieLetters, setAuntieLetters] = useState<AuntieLetter[]>(() => read("kara-auntie-letters", []));
@@ -136,7 +140,7 @@ function App() {
     } catch(error) { console.warn("Game sound unavailable:",error); }
   }
   function go(p:Page) { setPage(p); setMission(null); }
-  function startMission(w:number,i:number) { setMission({world:w,index:i}); setAtom({p:0,n:0,e:0}); setAtomReady(false); setAtomMiniAnswer(""); setAtomMiniDone(false); setAtomFeedback(""); setAtomSolved(false); setRobotStage(0); setRobotProgram([]); setRobotFeedback(""); setRobotSolved(false); setForestClues([]); setForestFeedback(""); setForestAnswer(""); setForestSolved(false); setMoleculeAtoms([]); setMoleculeFeedback(""); setMoleculeSolved(false); setSpaceStep(0); setSpaceFeedback(""); setFootballStep(0); setFootballPasses([]); setFootballFeedback(""); setFootballSolved(false); setPage("explore"); }
+  function startMission(w:number,i:number) { setMission({world:w,index:i}); setAtom({p:0,n:0,e:0}); setAtomReady(false); setAtomMiniAnswer(""); setAtomMiniDone(false); setAtomFeedback(""); setAtomSolved(false); setRobotStage(0); setRobotProgram([]); setRobotFeedback(""); setRobotSolved(false); setForestClues([]); setForestFeedback(""); setForestAnswer(""); setForestSolved(false); setMoleculeAtoms([]); setMoleculeFeedback(""); setMoleculeSolved(false); setSpaceStep(0); setSpaceFeedback(""); setFootballStep(0); setFootballPasses([]); setFootballFeedback(""); setFootballSolved(false); setAiCase(0); setAiChoice(""); setAiFeedback(""); setAiSolved(false); setPage("explore"); }
   function runRobotProgram() { const target=robotStages[robotStage].target; const correct=robotProgram.length===target.length&&robotProgram.every((command,index)=>command===target[index]); playSfx(correct?"correct":"wrong"); setRobotSolved(correct); setRobotFeedback(correct?"✨ Yeay! Program kamu tepat. Robo berhasil sampai tujuan!":"Hmm, Robo belum sampai tujuan. Coba periksa urutan perintahmu dan coba lagi, ya!"); }
   function nextRobotStage() { if(robotStage===robotStages.length-1){finishMission();return;} setRobotStage(robotStage+1); setRobotProgram([]); setRobotFeedback(""); setRobotSolved(false); }
   function startTidyGame() { setTidyIndex(0); setTidyCorrect(0); setTidyFeedback(""); setPage("games"); }
@@ -206,6 +210,29 @@ function App() {
 {footballFeedback&&<div className="football-feedback">{footballFeedback}</div>}
 {footballSolved&&<button data-sound="custom" onClick={()=>{if(footballStep===2){finishMission();}else{setFootballStep(footballStep+1);setFootballPasses([]);setFootballFeedback("");setFootballSolved(false);}}}>{footballStep===2?"Selesaikan misi & ambil hadiah! (+20 XP · +5 coins) 🏆":"Babak berikutnya →"}</button>}
 </> : <div className="football-win"><div className="big-emoji">⚽🏆</div><h3>Hat-trick strategi!</h3><p>Kara berhasil membaca posisi teman, mencari ruang kosong, dan membangun serangan tim sampai mencetak gol!</p><button data-sound="custom" onClick={finishMission}>Selesaikan misi & ambil hadiah! (+20 XP · +5 coins)</button></div>}
+</section> : mission.world===1 && mission.index===2 ? <section className="ai-detective">
+<div className="kicker">OBSERVE • THINK • VERIFY</div>
+<h3>🕵️ AI Detective: Can AI Be Wrong?</h3>
+<p>AI bisa membantu kita, tapi AI tidak selalu benar. Jadilah detektif: amati contoh, susun instruksi yang jelas, lalu periksa jawaban AI!</p>
+<div className="ai-brief"><span>🤖🔍</span><div><b>3 tantangan detektif</b><small>Kenali pola · Buat prompt · Periksa kesalahan</small></div></div>
+<div className="ai-progress"><b>CASE {aiCase+1} / 3</b><div>{[0,1,2].map(i=><span key={i} className={i<aiCase?"passed":i===aiCase?"current":""}>{i<aiCase?"✓":i+1}</span>)}</div></div>
+{aiCase===0 ? <>
+<div className="ai-case-art"><span>🐾</span><span>🌳</span><span>🐈</span></div>
+<h4>Case 1: Kenali gambar!</h4><p>AI melihat gambar sederhana: ada dua telinga panjang, dua kaki belakang besar, dan suka melompat. Hewan apakah yang paling cocok?</p>
+<div className="ai-choices">{[{id:"rabbit",emoji:"🐰",label:"Kelinci"},{id:"cat",emoji:"🐱",label:"Kucing"},{id:"fish",emoji:"🐟",label:"Ikan"}].map(x=><button key={x.id} className={aiChoice===x.id?"ai-choice selected":"ai-choice"} disabled={aiSolved} onClick={()=>setAiChoice(x.id)}><span>{x.emoji}</span><b>{x.label}</b></button>)}</div>
+</> : aiCase===1 ? <>
+<div className="ai-case-art"><span>✍️</span><span>🪄</span><span>🖼️</span></div>
+<h4>Case 2: Susun prompt yang jelas!</h4><p>Kara ingin AI membuat gambar seekor naga kecil berwarna biru yang sedang membaca buku. Instruksi mana yang paling jelas?</p>
+<div className="ai-prompt-list">{[{id:"vague",label:"Buat gambar yang keren."},{id:"clear",label:"Gambar seekor naga kecil berwarna biru sedang membaca buku di bawah pohon."},{id:"short",label:"Naga!"}].map(x=><button key={x.id} className={aiChoice===x.id?"ai-prompt selected":"ai-prompt"} disabled={aiSolved} onClick={()=>setAiChoice(x.id)}>{x.label}</button>)}</div>
+</> : <>
+<div className="ai-case-art"><span>🧠</span><span>🔎</span><span>💡</span></div>
+<h4>Case 3: Periksa jawaban AI!</h4><p>AI berkata: “Semua burung bisa terbang.” Apakah jawaban itu selalu benar?</p>
+<div className="ai-choices">{[{id:"yes",emoji:"✅",label:"Ya, semua bisa"},{id:"no",emoji:"🧐",label:"Tidak selalu"},{id:"maybe",emoji:"🤷",label:"Tidak tahu"}].map(x=><button key={x.id} className={aiChoice===x.id?"ai-choice selected":"ai-choice"} disabled={aiSolved} onClick={()=>setAiChoice(x.id)}><span>{x.emoji}</span><b>{x.label}</b></button>)}</div>
+</>}
+<div className="ai-actions"><button className="secondary" disabled={!aiChoice||aiSolved} onClick={()=>setAiChoice("")}>Pilih ulang ↺</button><button disabled={!aiChoice||aiSolved} onClick={()=>{const answer=["rabbit","clear","no"][aiCase];const ok=aiChoice===answer;setAiSolved(ok);setAiFeedback(ok?["✨ Tepat! Ciri-ciri itu cocok dengan kelinci.","✨ Benar! Prompt yang jelas menyebutkan objek, warna, dan kegiatan.","✨ Betul! Penguin dan burung unta adalah contoh burung yang tidak bisa terbang. AI perlu diperiksa!"][aiCase]:"Hmm, coba amati petunjuknya lagi. Detektif hebat selalu memeriksa bukti!");playSfx(ok?"correct":"wrong");}}>Periksa jawaban 🔍</button></div>
+{aiFeedback&&<div className="ai-feedback">{aiFeedback}</div>}
+{aiSolved&&<button className="ai-next" onClick={()=>{if(aiCase===2){finishMission();}else{setAiCase(aiCase+1);setAiChoice("");setAiFeedback("");setAiSolved(false);}}}>{aiCase===2?"Selesaikan misi & dapatkan Smart Thinker Badge! (+20 XP · +5 coins) 🏅":"Buka kasus berikutnya →"}</button>}
+{aiCase===2&&aiSolved&&<div className="ai-badge">🏅<b>SMART THINKER</b><small>Amati · Pikirkan · Periksa</small></div>}
 </section> : mission.world===2 && mission.index===0 ? 
 <section className="space-game">
 <div className="kicker">STEER • SCAN • EXPLORE</div>
