@@ -80,6 +80,10 @@ function App() {
   const [moleculeSolved, setMoleculeSolved] = useState(false);
   const [spaceStep, setSpaceStep] = useState(0);
   const [spaceFeedback, setSpaceFeedback] = useState("");
+  const [footballStep, setFootballStep] = useState(0);
+  const [footballPasses, setFootballPasses] = useState<string[]>([]);
+  const [footballFeedback, setFootballFeedback] = useState("");
+  const [footballSolved, setFootballSolved] = useState(false);
   const [letterDraft, setLetterDraft] = useState("");
   const [letterTitle, setLetterTitle] = useState("");
   const [auntieLetters, setAuntieLetters] = useState<AuntieLetter[]>(() => read("kara-auntie-letters", []));
@@ -132,7 +136,7 @@ function App() {
     } catch(error) { console.warn("Game sound unavailable:",error); }
   }
   function go(p:Page) { setPage(p); setMission(null); }
-  function startMission(w:number,i:number) { setMission({world:w,index:i}); setAtom({p:0,n:0,e:0}); setAtomReady(false); setAtomMiniAnswer(""); setAtomMiniDone(false); setAtomFeedback(""); setAtomSolved(false); setRobotStage(0); setRobotProgram([]); setRobotFeedback(""); setRobotSolved(false); setForestClues([]); setForestFeedback(""); setForestAnswer(""); setForestSolved(false); setMoleculeAtoms([]); setMoleculeFeedback(""); setMoleculeSolved(false); setSpaceStep(0); setSpaceFeedback(""); setPage("explore"); }
+  function startMission(w:number,i:number) { setMission({world:w,index:i}); setAtom({p:0,n:0,e:0}); setAtomReady(false); setAtomMiniAnswer(""); setAtomMiniDone(false); setAtomFeedback(""); setAtomSolved(false); setRobotStage(0); setRobotProgram([]); setRobotFeedback(""); setRobotSolved(false); setForestClues([]); setForestFeedback(""); setForestAnswer(""); setForestSolved(false); setMoleculeAtoms([]); setMoleculeFeedback(""); setMoleculeSolved(false); setSpaceStep(0); setSpaceFeedback(""); setFootballStep(0); setFootballPasses([]); setFootballFeedback(""); setFootballSolved(false); setPage("explore"); }
   function runRobotProgram() { const target=robotStages[robotStage].target; const correct=robotProgram.length===target.length&&robotProgram.every((command,index)=>command===target[index]); playSfx(correct?"correct":"wrong"); setRobotSolved(correct); setRobotFeedback(correct?"✨ Yeay! Program kamu tepat. Robo berhasil sampai tujuan!":"Hmm, Robo belum sampai tujuan. Coba periksa urutan perintahmu dan coba lagi, ya!"); }
   function nextRobotStage() { if(robotStage===robotStages.length-1){finishMission();return;} setRobotStage(robotStage+1); setRobotProgram([]); setRobotFeedback(""); setRobotSolved(false); }
   function startTidyGame() { setTidyIndex(0); setTidyCorrect(0); setTidyFeedback(""); setPage("games"); }
@@ -176,7 +180,33 @@ function App() {
         <div className="grid two"><button className="feature-card blue" onClick={()=>go("memories")}>📸<b>Our Little Memories / Kenangan Kita</b><small>Foto dan cerita bersama Auntie</small></button><button className="feature-card yellow" onClick={()=>claimTreasure()}>🎁<b>Mystery Treasure Box</b><small>Kotak kejutan / Open a surprise</small></button></div>
       </>}
       {page==="games" && <><div className="page-heading"><div className="kicker">PLAY, LEARN & DISCOVER</div><h1>Tidy Up Mission / Misi Beres-Beres 🧸</h1><p>Bantu teman-teman kecil menemukan tempatnya. Pilih barang, lalu pilih tempat penyimpanannya!</p></div><section className="panel tidy-game"><div className="row"><b>Mission progress / Progres misi</b><b>{Math.min(tidyIndex,tidyItems.length)}/{tidyItems.length}</b></div><div className="progress"><span style={{width:(Math.min(tidyIndex,tidyItems.length)/tidyItems.length*100)+"%"}}/></div>{tidyIndex<tidyItems.length ? <><div className="tidy-item"><span>{tidyItems[tidyIndex].emoji}</span><h2>{tidyItems[tidyIndex].name}</h2><p>Ke mana barang ini harus disimpan?</p></div><div className="tidy-bins">{tidyBins.map(bin=><button key={bin.id} className="tidy-bin" onClick={()=>sortTidyItem(bin.id)}><span>{bin.emoji}</span><b>{bin.name}</b></button>)}</div></> : <div className="tidy-finish"><div className="big-emoji">🏆</div><h2>Kamar rapi, misi selesai!</h2><p>Kamu berhasil menaruh semua barang di tempat yang tepat.</p><p><b>Hadiah: +30 XP · +10 coins</b></p><button onClick={startTidyGame}>Main lagi / Play again ↻</button></div>}{tidyFeedback&&<p className="tidy-feedback">{tidyFeedback}</p>}<button className="secondary" onClick={()=>go("home")}>← Kembali ke beranda</button></section></>}
-      {page==="explore" && <><div className="page-heading"><div className="kicker">THE DISCOVERY UNIVERSE</div><h1>Choose your world / Pilih duniamu 🗺️</h1><p>Semua dunia terbuka untuk dijelajahi / All worlds are open!</p></div>{mission && world ? <section className="panel"><button className="secondary" onClick={()=>setMission(null)}>← Kembali / Back</button><div className="big-emoji">{world.icon}</div><div className="kicker">MISSION {mission.index+1} / MISI {mission.index+1}</div><h2>{currentMission}</h2>{mission.world===2 && mission.index===0 ? 
+      {page==="explore" && <><div className="page-heading"><div className="kicker">THE DISCOVERY UNIVERSE</div><h1>Choose your world / Pilih duniamu 🗺️</h1><p>Semua dunia terbuka untuk dijelajahi / All worlds are open!</p></div>{mission && world ? <section className="panel"><button className="secondary" onClick={()=>setMission(null)}>← Kembali / Back</button><div className="big-emoji">{world.icon}</div><div className="kicker">MISSION {mission.index+1} / MISI {mission.index+1}</div><h2>{currentMission}</h2>{mission.world===3 && mission.index===2 ? <section className="football-game">
+<div className="kicker">PLAN • PASS • SCORE</div>
+<h3>⚽ Goal Strategy: Build the Play!</h3>
+<p>Tim Kara sedang menyerang! Susun rangkaian operan supaya bola bisa melewati pemain bertahan dan sampai ke penyerang. Pilih pemain yang tepat sesuai urutan.</p>
+<div className="football-brief"><span>🏟️</span><div><b>Misi: Cetak gol kemenangan!</b><small>3 babak strategi · Bangun jalur operan tim</small></div></div>
+<div className="football-score"><span>PLAY {Math.min(footballStep+1,3)} / 3</span><b>⚽ {footballStep===3?"GOAL!":"ATTACK MODE"}</b><span>🏆 FINAL MATCH</span></div>
+<div className="football-pitch">
+<div className="football-goal">🥅<small>GOAL</small></div>
+<div className="football-half"></div>
+<div className="football-player p-wing">🧑🏻‍🦱<small>Winger</small></div>
+<div className="football-player p-mid">🧑🏽‍🦰<small>Midfielder</small></div>
+<div className="football-player p-striker">🧑🏻‍🦰<small>Striker</small></div>
+<div className="football-defender d-one">🛡️</div><div className="football-defender d-two">🛡️</div>
+<div className="football-ball">⚽</div>
+</div>
+{footballStep<3 ? <>
+<div className="football-round"><b>{["Babak 1: Buka ruang di sisi lapangan","Babak 2: Pecah pertahanan tengah","Babak 3: Siapkan peluang gol"][footballStep]}</b><small>{["Winger dijaga satu bek. Siapa yang sebaiknya menerima operan pertama?","Bek lawan bergerak ke sisi kiri. Susun operan untuk membuka jalur tengah.","Striker sudah berada dekat gawang. Siapa target operan terakhir sebelum menembak?"][footballStep]}</small></div>
+<div className="football-sequence"><b>Jalur operanmu</b><div>{footballPasses.length?footballPasses.map((p,i)=><span key={i}>{p==="wing"?"🧑🏻‍🦱":p==="mid"?"🧑🏽‍🦰":"🧑🏻‍🦰"}<small>{i+1}</small></span>):<small>Pilih pemain untuk mulai menyusun operan</small>}</div></div>
+<h4>Pilih pemain berikutnya</h4>
+<div className="football-options">
+{[{id:"wing",emoji:"🧑🏻‍🦱",name:"Winger",desc:"Bermain di sisi lapangan"},{id:"mid",emoji:"🧑🏽‍🦰",name:"Midfielder",desc:"Mengatur serangan di tengah"},{id:"striker",emoji:"🧑🏻‍🦰",name:"Striker",desc:"Mencari peluang mencetak gol"}].map(player=><button key={player.id} disabled={footballSolved||footballPasses.length>=([2,3,2][footballStep])} className={footballPasses.includes(player.id)?"football-option chosen":"football-option"} onClick={()=>{setFootballPasses([...footballPasses,player.id]);setFootballFeedback("");}}><span>{player.emoji}</span><b>{player.name}</b><small>{player.desc}</small></button>)}
+</div>
+<div className="football-actions"><button className="secondary" disabled={!footballPasses.length||footballSolved} onClick={()=>{setFootballPasses([]);setFootballFeedback("");}}>Reset operan ↺</button><button disabled={footballPasses.length!==([2,3,2][footballStep])||footballSolved} data-sound="custom" onClick={()=>{const targets=[["mid","wing"],["wing","mid","striker"],["mid","striker"]][footballStep];const ok=footballPasses.length===targets.length&&footballPasses.every((p,i)=>p===targets[i]);setFootballSolved(ok);setFootballFeedback(ok?"✨ Operan rapi! Tim berhasil membuka ruang dan menguasai bola.":"Hmm, jalur operannya belum terbuka. Coba pikirkan posisi teman dan pemain bertahan, lalu susun ulang!");playSfx(ok?"correct":"wrong");}}>Uji strategi ⚽</button></div>
+{footballFeedback&&<div className="football-feedback">{footballFeedback}</div>}
+{footballSolved&&<button data-sound="custom" onClick={()=>{if(footballStep===2){finishMission();}else{setFootballStep(footballStep+1);setFootballPasses([]);setFootballFeedback("");setFootballSolved(false);}}}>{footballStep===2?"Selesaikan misi & ambil hadiah! (+20 XP · +5 coins) 🏆":"Babak berikutnya →"}</button>}
+</> : <div className="football-win"><div className="big-emoji">⚽🏆</div><h3>Hat-trick strategi!</h3><p>Kara berhasil membaca posisi teman, mencari ruang kosong, dan membangun serangan tim sampai mencetak gol!</p><button data-sound="custom" onClick={finishMission}>Selesaikan misi & ambil hadiah! (+20 XP · +5 coins)</button></div>}
+</section> : {mission.world===2 && mission.index===0 ? 
 <section className="space-game">
 <div className="kicker">STEER • SCAN • EXPLORE</div>
 <h3>🚀 Space Rescue Mission!</h3>
