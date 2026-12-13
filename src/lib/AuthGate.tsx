@@ -4,7 +4,7 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 import { loadKaraCloudState } from "./cloudSync";
 
-const localKeys = ["kara-xp", "kara-coins", "kara-done", "kara-decor", "kara-journal", "kara-photos", "kara-letter-seen"];
+const localKeys = ["kara-xp", "kara-coins", "kara-done", "kara-decor", "kara-room-placements", "kara-journal", "kara-photos", "kara-letter-seen"];
 
 export default function AuthGate({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -46,6 +46,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
           localStorage.setItem("kara-coins", JSON.stringify(cloud.coins ?? 0));
           localStorage.setItem("kara-done", JSON.stringify(cloud.done ?? []));
           localStorage.setItem("kara-decor", JSON.stringify(cloud.decor ?? []));
+          localStorage.setItem("kara-room-placements", JSON.stringify(cloud.roomPlacements ?? []));
           localStorage.setItem("kara-journal", JSON.stringify(cloud.entries ?? []));
         } else if (previousOwner && previousOwner !== session.user.id) {
           localKeys.forEach(key => localStorage.removeItem(key));
