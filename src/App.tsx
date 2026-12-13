@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { saveKaraCloudState } from "./lib/cloudSync";
 
-type Page = "home" | "explore" | "journal" | "passport" | "memories" | "auntie" | "mood" | "base";
+type Page = "home" | "explore" | "journal" | "passport" | "memories" | "auntie" | "mood" | "base" | "games";
 type Photo = { id: number; src: string; caption: string; date: string };
 type Entry = { id: number; mood: string; text: string; date: string };
 type RoomPlacement = { itemId: string; slot: string };
 const roomShop = [{id:"rocket",name:"Stiker Roket",emoji:"🚀",cost:10},{id:"planet",name:"Lampu Planet",emoji:"🪐",cost:15},{id:"science",name:"Rak Sains",emoji:"🧪",cost:20},{id:"trophy",name:"Piala Emas",emoji:"🏆",cost:25},{id:"star",name:"Stiker Bintang",emoji:"⭐",cost:8},{id:"plant",name:"Tanaman Mini",emoji:"🪴",cost:12},{id:"book",name:"Rak Buku",emoji:"📚",cost:18},{id:"cat",name:"Boneka Kucing",emoji:"🐱",cost:22}];
 const roomSlots = [{id:"wall-left",label:"Dinding kiri"},{id:"wall-center",label:"Dinding tengah"},{id:"wall-right",label:"Dinding kanan"},{id:"shelf",label:"Rak pajangan"},{id:"desk",label:"Meja belajar"},{id:"floor",label:"Lantai"}];
+const tidyItems = [{id:"teddy",name:"Boneka beruang",emoji:"🧸",bin:"toys"},{id:"ball",name:"Bola",emoji:"⚽",bin:"toys"},{id:"book",name:"Buku cerita",emoji:"📚",bin:"books"},{id:"comic",name:"Komik",emoji:"📖",bin:"books"},{id:"shirt",name:"Kaos",emoji:"👕",bin:"clothes"},{id:"socks",name:"Kaos kaki",emoji:"🧦",bin:"clothes"}];
+const tidyBins = [{id:"toys",name:"Kotak mainan",emoji:"🧸"},{id:"books",name:"Rak buku",emoji:"📚"},{id:"clothes",name:"Lemari baju",emoji:"👕"}];
 const worlds = [
   { name: "Chemistry Island", id: "Pulau Kimia", icon: "🧪", desc: "Kenali atom, unsur, dan molekul / Discover atoms, elements & molecules", color: "ice", missions: ["Atom Detective / Detektif Atom", "Build a Water Molecule / Rakit Molekul Air", "Element Mystery / Misteri Unsur"] },
   { name: "AI Galaxy", id: "Galaksi AI", icon: "🤖", desc: "Meet artificial intelligence / Kenalan dengan kecerdasan buatan", color: "lav", missions: ["Meet a Robot / Kenalan dengan Robot", "Train the Robot / Latih Robot", "Can AI Be Wrong? / Bisakah AI Salah?"] },
@@ -43,6 +45,9 @@ function App() {
   const [decor, setDecor] = useState<string[]>(() => read("kara-decor", []));
   const [roomPlacements, setRoomPlacements] = useState<RoomPlacement[]>(() => read("kara-room-placements", []));
   const [selectedDecor, setSelectedDecor] = useState("");
+  const [tidyIndex, setTidyIndex] = useState(0);
+  const [tidyFeedback, setTidyFeedback] = useState("");
+  const [tidyCorrect, setTidyCorrect] = useState(0);
   const [fact, setFact] = useState(facts[0]);
   const [selectedMood, setSelectedMood] = useState(0);
   const [moodNote, setMoodNote] = useState(0);
@@ -66,7 +71,7 @@ function App() {
     void saveKaraCloudState({ xp, coins, done, decor, entries, roomPlacements }).catch(error => {
       console.error("Kara cloud sync failed:", error);
     });
-  }, [xp, coins, done, decor, entries]);
+  }, [xp, coins, done, decor, entries, roomPlacements]);
   const level = 1 + Math.floor(xp / 200);
   const currentMood = moods[selectedMood];
   const world = mission ? worlds[mission.world] : null;
@@ -74,6 +79,26 @@ function App() {
   const atomTarget = useMemo(() => [{name:"Hidrogen / Hydrogen",p:1,n:0,e:1},{name:"Helium / Helium",p:2,n:2,e:2},{name:"Karbon / Carbon",p:6,n:6,e:6},{name:"Oksigen / Oxygen",p:8,n:8,e:8},{name:"Nitrogen / Nitrogen",p:7,n:7,e:7}][(mission?.index ?? 0)%5], [mission]);
   function go(p:Page) { setPage(p); setMission(null); }
   function startMission(w:number,i:number) { setMission({world:w,index:i}); setAtom({p:0,n:0,e:0}); setPage("explore"); }
+  function startTidyGame() { setTidyIndex(0); setTidyCorrect(0); setTidyFeedback(""); setPage("games"); }
+  function sortTidyItem(binId:string) {
+    const item = tidyItems[tidyIndex];
+    if (!item || tidyFeedback.startsWith("🎉")) return;
+    if (item.bin === binId) {
+      const next = tidyIndex + 1;
+      setTidyCorrect(tidyCorrect + 1);
+      if (next === tidyItems.length) {
+        setTidyIndex(next);
+        setTidyFeedback("🎉 Hebat! Semua barang sudah rapi. Kamu berhasil menyelesaikan misi!");
+        if (!done.includes("tidy-up-1")) { setDone([...done,"tidy-up-1"]); setXp(xp+30); setCoins(coins+10); }
+      } else {
+        setTidyIndex(next);
+        setTidyFeedback("✨ Tepat sekali! Barang ini sudah di tempat yang benar.");
+      }
+    } else {
+      setTidyFeedback("Belum tepat, coba pikirkan tempat yang cocok, ya! Kamu pasti bisa. 💪");
+    }
+  }
+
   function finishMission() { if (!mission) return; const key = mission.world+"-"+mission.index; if (!done.includes(key)) { setDone([...done,key]); setXp(xp+20); setCoins(coins+5); } setMission(null); setPage("explore"); }
   function saveDiary() { if (!diary.trim()) return; setEntries([{id:Date.now(),mood:currentMood.name,text:diary.trim(),date:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})},...entries].slice(0,50)); setDiary(""); }
   function deleteDiary(id:number) { if (!window.confirm("Hapus catatan diary ini? Catatan yang dihapus tidak bisa dikembalikan.")) return; setEntries(entries.filter(entry=>entry.id!==id)); }
@@ -90,8 +115,10 @@ function App() {
         <section className="panel blue"><div className="kicker">TODAY'S LITTLE CURIOSITY / RASA INGIN TAHU HARI INI</div><h2>Did you know? / Tahukah kamu?</h2><p>{fact}</p><button className="secondary" onClick={()=>setFact(facts[Math.floor(Math.random()*facts.length)])}>Fakta lainnya / Another fact ↻</button></section>
         <h2>The Discovery Universe / Dunia Penjelajahan</h2><div className="grid">{worlds.slice(0,4).map((w)=><button key={w.name} className={"world-card "+w.color} onClick={()=>go("explore")}><span>{w.icon}</span><b>{w.name}</b><small>{w.desc}</small></button>)}</div>
         <div className="grid two" style={{marginTop:12}}><button className="feature-card yellow" onClick={()=>go("base")}>🏡<b>Markas Penjelajah / My Explorer Base</b><small>Hias ruang kecil milikmu / Decorate your base</small></button><button className="feature-card pink" onClick={()=>go("journal")}>💙<b>Ruang Perasaan / Mood Corner</b><small>Semua perasaan boleh hadir / Every feeling belongs</small></button></div>
+        <button className="feature-card blue full" onClick={startTidyGame}>🧸<b>Play Zone: Tidy Up Mission</b><small>Main sambil belajar merapikan barang / Play and learn to tidy up →</small></button>
         <div className="grid two"><button className="feature-card blue" onClick={()=>go("memories")}>📸<b>Our Little Memories / Kenangan Kita</b><small>Foto dan cerita bersama Auntie</small></button><button className="feature-card yellow" onClick={()=>claimTreasure()}>🎁<b>Mystery Treasure Box</b><small>Kotak kejutan / Open a surprise</small></button></div>
       </>}
+      {page==="games" && <><div className="page-heading"><div className="kicker">PLAY, LEARN & DISCOVER</div><h1>Tidy Up Mission / Misi Beres-Beres 🧸</h1><p>Bantu teman-teman kecil menemukan tempatnya. Pilih barang, lalu pilih tempat penyimpanannya!</p></div><section className="panel tidy-game"><div className="row"><b>Mission progress / Progres misi</b><b>{Math.min(tidyIndex,tidyItems.length)}/{tidyItems.length}</b></div><div className="progress"><span style={{width:(Math.min(tidyIndex,tidyItems.length)/tidyItems.length*100)+"%"}}/></div>{tidyIndex<tidyItems.length ? <><div className="tidy-item"><span>{tidyItems[tidyIndex].emoji}</span><h2>{tidyItems[tidyIndex].name}</h2><p>Ke mana barang ini harus disimpan?</p></div><div className="tidy-bins">{tidyBins.map(bin=><button key={bin.id} className="tidy-bin" onClick={()=>sortTidyItem(bin.id)}><span>{bin.emoji}</span><b>{bin.name}</b></button>)}</div></> : <div className="tidy-finish"><div className="big-emoji">🏆</div><h2>Kamar rapi, misi selesai!</h2><p>Kamu berhasil menaruh semua barang di tempat yang tepat.</p><p><b>Hadiah: +30 XP · +10 coins</b></p><button onClick={startTidyGame}>Main lagi / Play again ↻</button></div>}{tidyFeedback&&<p className="tidy-feedback">{tidyFeedback}</p>}<button className="secondary" onClick={()=>go("home")}>← Kembali ke beranda</button></section></>}
       {page==="explore" && <><div className="page-heading"><div className="kicker">THE DISCOVERY UNIVERSE</div><h1>Choose your world / Pilih duniamu 🗺️</h1><p>Semua dunia terbuka untuk dijelajahi / All worlds are open!</p></div>{mission && world ? <section className="panel"><button className="secondary" onClick={()=>setMission(null)}>← Kembali / Back</button><div className="big-emoji">{world.icon}</div><div className="kicker">MISSION {mission.index+1} / MISI {mission.index+1}</div><h2>{currentMission}</h2>{mission.world===0 && mission.index===0 ? <><p>Atom tersusun dari proton (+), neutron (●), dan elektron (−). Susun partikel untuk membuat unsur target! / Build the target atom.</p><div className="challenge">Target: <b>{atomTarget.name}</b> · Proton {atomTarget.p} · Neutron {atomTarget.n} · Electron {atomTarget.e}</div><div className="particle-row">{Array.from({length:atom.p},(_,i)=><span className="proton" key={"p"+i}>+</span>)}{Array.from({length:atom.n},(_,i)=><span className="neutron" key={"n"+i}>●</span>)}{Array.from({length:atom.e},(_,i)=><span className="electron" key={"e"+i}>−</span>)}</div><div className="grid three">{(["p","n","e"] as const).map((k)=><div className="panel particle-control" key={k}><b>{k==="p"?"Proton (+)":k==="n"?"Neutron (●)":"Electron (−)"}</b><h2>{atom[k]}</h2><button className="secondary" onClick={()=>setAtom({...atom,[k]:Math.max(0,atom[k]-1)})}>−</button> <button onClick={()=>setAtom({...atom,[k]:Math.min(12,atom[k]+1)})}>+</button></div>)}</div><button onClick={()=>atom.p===atomTarget.p&&atom.n===atomTarget.n&&atom.e===atomTarget.e?finishMission():setTreasure("Belum tepat! Coba periksa jumlah partikel lagi. / Not quite. Try again! 💪")}>Periksa atom / Check my atom</button>{treasure && <p className="feedback">{treasure}</p>}</> : <><p>{world.desc}. Yuk, pelajari sedikit demi sedikit, lalu coba tantangannya! / Learn a little, then try the challenge.</p><div className="panel blue"><h3>Did you know? / Tahukah kamu?</h3><p>{mission.world===1?"AI belajar mengenali pola dari banyak contoh, tetapi AI juga bisa salah. / AI learns patterns but can make mistakes.":mission.world===3?"Satu tim sepak bola biasanya punya sebelas pemain di lapangan. / A football team usually has eleven players on the field.":"Setiap pertanyaan bisa menjadi awal penemuan baru. / Every question can start a new discovery."}</p></div><div className="choice-row"><button onClick={finishMission}>Aku sudah belajar! / I learned something! +20 XP</button><button className="secondary" onClick={()=>setMission(null)}>Kembali ke dunia / Back to worlds</button></div></>}</section> : <div className="grid">{worlds.map((w,i)=><article className={"world-card "+w.color} key={w.name}><span>{w.icon}</span><b>{w.name}</b><small>{w.id} · {w.desc}</small><div className="mission-list">{w.missions.map((m,j)=><button key={m} className="secondary mission-button" onClick={()=>startMission(i,j)}>{done.includes(i+"-"+j)?"✓ ":""}{m} →</button>)}</div></article>)}</div>}</>}
       {page==="journal" && <><div className="page-heading"><div className="kicker">A LITTLE PLACE FOR YOUR FEELINGS</div><h1>Mood Corner / Ruang Perasaan 💙</h1><p>Semua perasaan boleh hadir di sini. / Every feeling is welcome.</p></div><div className="mood-grid">{moods.map((m,i)=><button className={selectedMood===i?"mood-choice selected":"mood-choice"} key={m.name} onClick={()=>{setSelectedMood(i);setMoodNote(0)}}>{m.emoji}<b>{m.name}</b></button>)}</div><section className="panel blue"><div className="kicker">A LITTLE NOTE FOR YOU</div><h2>{currentMood.emoji} Something for you / Sesuatu untukmu</h2><p>{currentMood.notes[moodNote%currentMood.notes.length]}</p><button onClick={()=>setMoodNote(moodNote+1)}>Another One! / Satu lagi ↻</button></section><section className="panel"><div className="kicker">MY LITTLE JOURNAL / DIARIKU</div><h2>Why are you feeling this way? / Kenapa kamu merasa begini?</h2><p className="muted">Kalau kamu mau, ceritakan sedikit. Tidak harus panjang. / Write a little if you want. No pressure.</p><textarea value={diary} onChange={e=>setDiary(e.target.value)} placeholder="Hari ini aku merasa... / Today I feel..." rows={4}/><button onClick={saveDiary} disabled={!diary.trim()}>Simpan diary / Save journal</button><div className="private-note">🔒 Catatan ini milik Kara. Auntie tidak otomatis bisa membacanya. / This journal is private.</div><h3>Catatan sebelumnya / Past entries</h3>{entries.slice(0,5).map(e=><div className="entry" key={e.id}><b>{e.mood} · {e.date}</b><p>{e.text}</p><button className="secondary" onClick={()=>deleteDiary(e.id)}>Hapus catatan / Delete</button></div>)}</section></>}
       {page==="passport" && <><div className="page-heading"><div className="kicker">YOUR ADVENTURE RECORD</div><h1>Explorer Passport / Paspor Penjelajah 🏅</h1><p>Setiap penemuan meninggalkan jejak / Every discovery leaves a mark.</p></div><section className="panel blue"><h2>⭐ {xp} XP · LEVEL {level}</h2><p>🪙 {coins} coins / koin</p><div className="progress"><span style={{width:(xp%200)/2+"%"}}/></div></section>{worlds.map((w,i)=><div className="entry row" key={w.name}><b>{w.icon} {w.name}</b><span>{w.missions.filter((_,j)=>done.includes(i+"-"+j)).length}/3 missions</span></div>)}<h2>Badges / Lencana</h2><div className="panel">{done.length>=1?"🔬 Curious Mind":"🔒 Curious Mind"} · {done.length>=3?"⭐ Mission Explorer":"🔒 Mission Explorer"}</div></>}
