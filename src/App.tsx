@@ -95,8 +95,8 @@ function App() {
       const AudioContextClass=window.AudioContext||(window as typeof window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
       if (!AudioContextClass) return;
       const audio=new AudioContextClass();
-      const notes:Record<typeof kind,number[]>={correct:[660,880,1100],wrong:[420,330],complete:[523,659,784,1047],reward:[880,1175]};
-      const durations:Record<typeof kind,number>={correct:0.11,wrong:0.16,complete:0.14,reward:0.12};
+      const notes:Record<typeof kind,number[]>={correct:[660,880,1100],wrong:[420,330],complete:[523,659,784,1047],reward:[784,988,1318]};
+      const durations:Record<typeof kind,number>={correct:0.11,wrong:0.16,complete:0.14,reward:0.18};
       const play=()=>{
         const sequence=notes[kind]; const duration=durations[kind];
         sequence.forEach((frequency,index)=>{
@@ -105,7 +105,7 @@ function App() {
           oscillator.type=kind==="wrong"?"triangle":"sine";
           oscillator.frequency.setValueAtTime(frequency,start);
           gain.gain.setValueAtTime(0.0001,start);
-          gain.gain.linearRampToValueAtTime(kind==="wrong"?0.035:0.055,start+0.015);
+          gain.gain.linearRampToValueAtTime(kind==="wrong"?0.035:kind==="reward"?0.085:0.055,start+0.015);
           gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
           oscillator.connect(gain); gain.connect(audio.destination);
           oscillator.start(start); oscillator.stop(start+duration);
@@ -128,7 +128,7 @@ function App() {
       if (next === tidyItems.length) {
         setTidyIndex(next);
         setTidyFeedback("🎉 Hebat! Semua barang sudah rapi. Kamu berhasil menyelesaikan misi!");
-        if (!done.includes("tidy-up-1")) { setDone([...done,"tidy-up-1"]); setXp(xp+30); setCoins(coins+10); }
+        if (!done.includes("tidy-up-1")) { setDone([...done,"tidy-up-1"]); setXp(xp+30); setCoins(coins+10); playSfx("complete"); window.setTimeout(()=>playSfx("reward"),650); }
       } else {
         setTidyIndex(next);
         setTidyFeedback("✨ Tepat sekali! Barang ini sudah di tempat yang benar.");
@@ -138,7 +138,7 @@ function App() {
     }
   }
 
-  function finishMission() { if (!mission) return; playSfx("complete"); const key = mission.world+"-"+mission.index; if (!done.includes(key)) { setDone([...done,key]); setXp(xp+20); setCoins(coins+5); playSfx("reward"); } setMission(null); setPage("explore"); }
+  function finishMission() { if (!mission) return; const key = mission.world+"-"+mission.index; if (!done.includes(key)) { setDone([...done,key]); setXp(xp+20); setCoins(coins+5); playSfx("complete"); window.setTimeout(()=>playSfx("reward"),650); } else { playSfx("complete"); } setMission(null); setPage("explore"); }
   function publishAuntieLetter() { if (!letterTitle.trim() || !letterDraft.trim()) return; setAuntieLetters([{id:Date.now(),title:letterTitle.trim(),body:letterDraft.trim(),date:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})},...auntieLetters]); setLetterTitle(""); setLetterDraft(""); }
   function saveDiary() { if (!diary.trim()) return; setEntries([{id:Date.now(),mood:currentMood.name,text:diary.trim(),date:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})},...entries].slice(0,50)); setDiary(""); }
   function deleteDiary(id:number) { if (!window.confirm("Hapus catatan diary ini? Catatan yang dihapus tidak bisa dikembalikan.")) return; setEntries(entries.filter(entry=>entry.id!==id)); }
