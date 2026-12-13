@@ -29,3 +29,37 @@
 /* AI Galaxy robot programming prototype */
 .robot-game{background:#f3f0ff;border:1px solid #d8cdf7;border-radius:19px;padding:17px;margin-top:14px;color:#34305f}.robot-game h3{font-size:23px;margin:7px 0}.robot-game>p{line-height:1.6}.robot-mission-head{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:12px;margin:13px 0;font-size:13px}.robot-mission-head span{font-size:10px;font-weight:1000;color:#7465b5;white-space:nowrap}.robot-board{background:linear-gradient(145deg,#292653,#514b8c);border-radius:18px;padding:17px;color:#fff;overflow:hidden}.robot-stars{text-align:center;letter-spacing:15px;color:#ffe38a}.robot-route{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:20px 0}.robot-route span{min-height:53px;border:1px solid #aaa1e6;border-radius:12px;background:#7770b8;display:grid;place-items:center;font-size:25px;box-shadow:inset 0 -4px #3d3974}.robot-route span:first-child,.robot-route span:last-child{background:#fff0b9;color:#37305e}.robot-hint{background:#ffffff20;border-radius:10px;padding:10px;font-size:12px;line-height:1.5}.robot-game h4{margin:17px 0 8px}.robot-program{min-height:58px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;background:#fff;border:2px dashed #b8afe8;border-radius:13px;padding:10px}.robot-program span{width:36px;height:36px;display:grid;place-items:center;background:#ece8ff;border-radius:9px;font-size:21px}.robot-program small{color:#8580a5;font-size:11px}.robot-command-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:11px 0}.robot-command-pad button{padding:11px 4px;font-size:11px;border-color:#d5cef5;background:#fff;color:#49417d}.robot-actions{margin:10px 0}.robot-feedback{background:#fff;border-radius:12px;padding:12px;font-weight:800;color:#49417d}.robot-game>button:last-child{margin-top:8px}
 @media(max-width:480px){.robot-game{padding:13px}.robot-route span{min-height:45px;font-size:21px}.robot-command-pad{grid-template-columns:repeat(2,minmax(0,1fr))}.robot-mission-head{font-size:11px}}
+
+
+/* Mystery Forest - Missing Crystal detective prototype */
+.forest-game{background:#edf5e9;border:1px solid #c9dec1;border-radius:20px;padding:17px;margin-top:14px;color:#294d3b}
+.forest-game h3{font-size:23px;margin:7px 0}
+.forest-game>p{line-height:1.6}
+.forest-story{background:linear-gradient(180deg,#283f46,#496b50 65%,#8caa72);border-radius:18px;padding:15px;color:#fff;text-align:center;margin:14px 0;box-shadow:inset 0 -7px #385b43}
+.forest-sky{font-size:32px;letter-spacing:4px;padding:8px}
+.forest-path{font-size:25px;background:#d7c49b;color:#496344;border-radius:50%;padding:10px;margin:8px 0}
+.forest-story b,.forest-story small{display:block}
+.forest-story small{font-size:11px;margin-top:5px;color:#e4f0d9}
+.forest-locations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}
+.forest-location{min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;color:#315b40;border:2px solid #d4e4cd;padding:10px 5px}
+.forest-location span{font-size:34px}
+.forest-location b{font-size:12px}
+.forest-location small{font-size:10px;color:#67816a}
+.forest-location.found{background:#e2f1dc;border-color:#7eae78}
+.forest-location:disabled{opacity:1}
+.forest-clue-board{background:#fffdf4;border:1px dashed #b7c99d;border-radius:14px;padding:13px;margin:12px 0}
+.forest-clue-board .progress{margin:9px 0}
+.forest-clue-board ul{padding-left:23px;line-height:1.8;font-size:13px}
+.forest-clue-board p{font-size:12px;color:#71816d}
+.forest-feedback{background:#fff4d7;border-radius:12px;padding:12px;color:#66502b;font-weight:800;font-size:13px;line-height:1.5}
+.forest-deduction{background:#f9f5e8;border:1px solid #eadfbf;border-radius:16px;padding:14px;margin-top:14px}
+.forest-deduction h4{margin:3px 0 7px}
+.forest-deduction p{font-size:13px;line-height:1.5}
+.forest-suspects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.forest-suspect{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;color:#36533d;border:2px solid #d7dfcf;padding:12px 4px}
+.forest-suspect{font-size:29px}
+.forest-suspect b{font-size:12px}
+.forest-suspect.selected{border-color:#6e9b68;background:#e8f3e4}
+.forest-win{text-align:center;background:#fff;border-radius:16px;padding:16px;margin-top:14px}
+.forest-win p{font-size:13px;line-height:1.6}
+@media(max-width:480px){.forest-game{padding:13px}.forest-locations{gap:6px}.forest-location{min-height:112px}.forest-location b{font-size:10px}.forest-suspects{gap:6px}}
