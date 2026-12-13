@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { saveKaraCloudState } from "./lib/cloudSync";
 
 type Page = "home" | "explore" | "journal" | "passport" | "memories" | "auntie" | "mood" | "base";
 type Photo = { id: number; src: string; caption: string; date: string };
@@ -55,6 +56,11 @@ function App() {
   useEffect(() => { localStorage.setItem("kara-decor", JSON.stringify(decor)); }, [decor]);
   useEffect(() => { localStorage.setItem("kara-journal", JSON.stringify(entries)); }, [entries]);
   useEffect(() => { try { localStorage.setItem("kara-photos", JSON.stringify(photos)); } catch { /* local photo storage can fill up */ } }, [photos]);
+  useEffect(() => {
+    void saveKaraCloudState({ xp, coins, done, decor, entries }).catch(error => {
+      console.error("Kara cloud sync failed:", error);
+    });
+  }, [xp, coins, done, decor, entries]);
   const level = 1 + Math.floor(xp / 200);
   const currentMood = moods[selectedMood];
   const world = mission ? worlds[mission.world] : null;
