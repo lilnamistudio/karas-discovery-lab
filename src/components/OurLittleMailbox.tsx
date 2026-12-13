@@ -46,6 +46,8 @@ export default function OurLittleMailbox() {
     return ()=>{alive=false;subscription.unsubscribe();};
   },[loadMail]);
 
+  useEffect(()=>{ if(!role||!userId)return; const timer=window.setInterval(()=>{void loadMail(userId,role);},15000); return ()=>window.clearInterval(timer); },[role,userId,loadMail]);
+
   async function signIn(){
     if(!email.trim())return;
     setBusy(true);setNotice("Mengirim tautan masuk...");
