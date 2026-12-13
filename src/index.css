@@ -96,3 +96,28 @@
 .molecule-success p{font-size:13px;line-height:1.6}
 @keyframes molecule-pop{from{transform:scale(.65);opacity:.3}to{transform:scale(1);opacity:1}}
 @media(max-width:480px){.molecule-game{padding:13px}.molecule-orbit{min-height:150px}.molecule-atom.oxygen{width:76px;height:76px}.molecule-atom.hydrogen{width:51px;height:51px}}
+
+
+/* Science Universe - Space Rescue Mission prototype */
+.space-game{background:#101d45;border:1px solid #394e86;border-radius:20px;padding:17px;margin-top:14px;color:#f4f5ff;overflow:hidden}
+.space-game h3{font-size:23px;margin:7px 0;color:#fff}.space-game>p{line-height:1.6;color:#d4defc}
+.space-brief{display:flex;align-items:center;gap:12px;background:#263663;border:1px solid #53689e;border-radius:14px;padding:12px;margin:13px 0}
+.space-brief>span{font-size:36px}.space-brief b,.space-brief small{display:block}.space-brief small{font-size:11px;color:#c3d0f3;margin-top:4px}
+.space-map{background:#182951;border:1px solid #40578f;border-radius:17px;padding:13px;margin:13px 0}
+.space-map-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1.3px;color:#cbd8ff}
+.space-progress{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:13px 0}
+.space-progress span{height:34px;border-radius:9px;background:#2c3d69;display:grid;place-items:center;color:#aab8e4;font-weight:900}
+.space-progress span.passed{background:#b8e7d5;color:#194f4b}.space-progress span.current{background:#ffe49c;color:#604a18;box-shadow:0 0 0 3px #ffe49c40}
+.space-scene{height:155px;position:relative;overflow:hidden;border-radius:13px;background:radial-gradient(ellipse at 50% 110%,#435e9d,#1a2854 60%,#101a3b);display:flex;align-items:center;justify-content:center}
+.space-stars{position:absolute;top:12px;left:10px;right:10px;text-align:center;color:#fff3bc;letter-spacing:5px}
+.space-planet{position:absolute;right:15%;top:35px;font-size:37px}.space-ship{font-size:46px;z-index:2;filter:drop-shadow(0 5px 9px #8ed8ff66);animation:space-float 2s ease-in-out infinite}
+.space-asteroids{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:22px;opacity:.8}
+.space-scene small{position:absolute;bottom:7px;font-size:9px;letter-spacing:1px;color:#d8e4ff}
+@keyframes space-float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-6px)}}
+.space-game h4{margin:17px 0 8px;color:#fff}.space-prompt{background:#293d70;border-radius:12px;padding:12px;font-size:13px;color:#fff!important}
+.space-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.space-lane{min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#273963;color:#fff;border:2px solid #526a9e;border-radius:13px;padding:9px 4px}
+.space-lane span{font-size:31px}.space-lane b{font-size:11px}.space-lane small{font-size:9px;color:#c5d3f5}
+.space-lane:active{transform:scale(.97)}.space-feedback{background:#fff0c8;color:#604a18;border-radius:12px;padding:12px;font-size:13px;font-weight:800;line-height:1.5}
+.space-win{text-align:center;background:#253965;border:1px solid #526b9f;border-radius:16px;padding:15px;margin-top:14px}.space-win p{font-size:13px;line-height:1.6;color:#e0e8ff}
+@media(max-width:480px){.space-game{padding:13px}.space-lanes{gap:5px}.space-lane{min-height:108px}.space-lane b{font-size:10px}.space-lane span{font-size:27px}}
