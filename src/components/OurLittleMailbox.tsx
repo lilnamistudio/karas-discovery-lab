@@ -16,7 +16,7 @@ export default function OurLittleMailbox() {
   const [notice,setNotice]=useState("Masuk dengan email yang sudah didaftarkan Auntie.");
   const [busy,setBusy]=useState(false);
 
-  const loadMail=useCallback(async (uid:string, activeRole:Role) => {
+  const loadMail=useCallback(async (activeRole:Role) => {
     const {data,error}=await supabase.from("kara_mailbox_messages").select("*").order("created_at",{ascending:false});
     if(error){setNotice("Belum bisa memuat surat. Pastikan pengaturan Supabase sudah selesai.");return;}
     const rows=(data||[]) as Mail[];
@@ -36,7 +36,7 @@ export default function OurLittleMailbox() {
       if(!alive)return;
       if(error||!data){setNotice("Email ini belum masuk daftar privat Our Little Mailbox. Minta Auntie memeriksa daftar akses.");return;}
       setUserId(uid);setSessionEmail(mailAddress);setRole(data.role as Role);setNotice("Mailbox tersambung. Surat hanya terlihat oleh Auntie dan Kara.");
-      await loadMail(uid,data.role as Role);
+      await loadMail(data.role as Role);
     };
     void init();
     const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
@@ -46,7 +46,7 @@ export default function OurLittleMailbox() {
     return ()=>{alive=false;subscription.unsubscribe();};
   },[loadMail]);
 
-  useEffect(()=>{ if(!role||!userId)return; const timer=window.setInterval(()=>{void loadMail(userId,role);},15000); return ()=>window.clearInterval(timer); },[role,userId,loadMail]);
+  useEffect(()=>{ if(!role||!userId)return; const timer=window.setInterval(()=>{void loadMail(role);},15000); return ()=>window.clearInterval(timer); },[role,userId,loadMail]);
 
   async function signIn(){
     if(!email.trim())return;
