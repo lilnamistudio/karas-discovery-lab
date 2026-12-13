@@ -63,3 +63,36 @@
 .forest-win{text-align:center;background:#fff;border-radius:16px;padding:16px;margin-top:14px}
 .forest-win p{font-size:13px;line-height:1.6}
 @media(max-width:480px){.forest-game{padding:13px}.forest-locations{gap:6px}.forest-location{min-height:112px}.forest-location b{font-size:10px}.forest-suspects{gap:6px}}
+
+
+/* Chemistry Island - Water Molecule Builder prototype */
+.molecule-game{background:#edf6ff;border:1px solid #c7def4;border-radius:20px;padding:17px;margin-top:14px;color:#264c70}
+.molecule-game h3{font-size:23px;margin:7px 0}
+.molecule-game>p{line-height:1.6}
+.molecule-fact{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px;margin:13px 0}
+.molecule-fact>span{font-size:35px}
+.molecule-fact b,.molecule-fact small{display:block}
+.molecule-fact small{font-size:11px;color:#6d849a;margin-top:4px}
+.molecule-bench{background:linear-gradient(145deg,#1f5278,#327fa3);border-radius:18px;padding:15px;color:#fff;margin:13px 0}
+.molecule-counter{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:1px}
+.molecule-counter span{color:#d9f4ff}
+.molecule-orbit{min-height:175px;display:flex;align-items:center;justify-content:center;gap:0;position:relative;margin:8px 0}
+.molecule-empty{font-size:13px;text-align:center;color:#e4f5ff;line-height:1.7}
+.molecule-atom{width:75px;height:75px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:1000;color:#fff;border:4px solid #ffffffa8;box-shadow:0 7px 15px #143b5c66;position:relative;animation:molecule-pop .25s ease-out}
+.molecule-atom.hydrogen{width:57px;height:57px;background:#f08b91;z-index:2;margin:0 -5px}
+.molecule-atom.oxygen{background:#4b9bd0;width:88px;height:88px;z-index:1}
+.molecule-orbit.assembled .molecule-atom{transform:translateY(-2px)}
+.molecule-slots{display:flex;justify-content:center;gap:8px}
+.molecule-slot{width:42px;height:42px;border:1px dashed #c6e4f5;border-radius:10px;display:grid;place-items:center;color:#d7efff;font-size:20px}
+.molecule-slot.filled{background:#fff;color:#27628a;border-style:solid;font-weight:1000}
+.molecule-game h4{margin:17px 0 9px}
+.molecule-tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.molecule-tray button{min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#fff;color:#315b7c;border:2px solid #d2e4f4}
+.molecule-tray button span{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:1000}
+.hydrogen-button span{background:#f08b91}.oxygen-button span{background:#4b9bd0}
+.molecule-tip{background:#fff4d8;padding:10px;border-radius:11px;font-size:12px;color:#755e35}
+.molecule-feedback{background:#fff;border-radius:12px;padding:12px;font-weight:800;font-size:13px;line-height:1.5;margin:12px 0}
+.molecule-success{text-align:center;background:#fff;border-radius:16px;padding:15px;margin-top:14px}
+.molecule-success p{font-size:13px;line-height:1.6}
+@keyframes molecule-pop{from{transform:scale(.65);opacity:.3}to{transform:scale(1);opacity:1}}
+@media(max-width:480px){.molecule-game{padding:13px}.molecule-orbit{min-height:150px}.molecule-atom.oxygen{width:76px;height:76px}.molecule-atom.hydrogen{width:51px;height:51px}}
