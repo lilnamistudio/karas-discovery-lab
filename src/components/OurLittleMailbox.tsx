@@ -60,7 +60,7 @@ export default function OurLittleMailbox() {
     setBusy(true);
     const {error}=await supabase.from("kara_mailbox_messages").insert({sender_id:userId,sender_role:role,recipient_role:role==="auntie"?"kara":"auntie",subject:subject.trim(),body:body.trim(),reply_to:replyTo});
     if(error)setNotice("Surat belum terkirim. Periksa koneksi dan pengaturan database.");
-    else {setSubject("");setBody("");setReplyTo(null);setNotice("Surat terkirim 💌");await loadMail(userId,role);}
+    else {setSubject("");setBody("");setReplyTo(null);setNotice("Surat terkirim 💌");await loadMail(role);}
     setBusy(false);
   }
   const incoming=mail.filter(m=>m.recipient_role===role);
@@ -73,7 +73,7 @@ export default function OurLittleMailbox() {
       <div className="mailbox-compose"><h3>{replyTo?"Tulis balasan":"Tulis surat baru"} ✍️</h3><input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="Judul surat"/><textarea rows={4} value={body} onChange={e=>setBody(e.target.value)} placeholder="Hai, aku mau cerita..."/><button disabled={busy||!subject.trim()||!body.trim()} onClick={send}>{busy?"Mengirim...":"Kirim surat 💌"}</button><small>{notice}</small></div>
       <h3>Surat masuk ({incoming.length})</h3>{incoming.map(m=><article className="entry mailbox-letter" key={m.id}><b>{m.sender_role==="auntie"?"💙 Dari Auntie":"🌷 Dari Kara"} · {m.subject}</b><small>{new Date(m.created_at).toLocaleString("id-ID")}{m.read_at?" · Sudah dibaca":" · Baru"}</small><p>{m.body}</p><button className="secondary" onClick={()=>{setReplyTo(m.id);setSubject("Re: "+m.subject);setBody("");window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});}}>Balas surat ↩</button></article>)}{incoming.length===0&&<p className="muted">Belum ada surat masuk. Kotak surat sedang menunggu. 🕊️</p>}
       <details className="mailbox-outbox"><summary>Surat terkirim ({outgoing.length})</summary>{outgoing.map(m=><article className="entry" key={m.id}><b>{m.subject}</b><small>{new Date(m.created_at).toLocaleString("id-ID")}</small><p>{m.body}</p></article>)}</details>
-      <button className="secondary" onClick={()=>loadMail(userId,role)}>Periksa surat baru ↻</button>
+      <button className="secondary" onClick={()=>loadMail(role)}>Periksa surat baru ↻</button>
     </>}
   </section>;
 }
