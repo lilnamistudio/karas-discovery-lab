@@ -7,6 +7,9 @@ export type KaraCloudState = {
   decor: string[];
   entries: Array<{ id: number; mood: string; text: string; date: string }>;
   roomPlacements?: Array<{ itemId: string; slot: string }>;
+  auntieLetters?: Array<{ id:number; title:string; body:string; date:string }>;
+  grandTreasureClaimed?: boolean;
+  soundEnabled?: boolean;
 };
 
 export async function loadKaraCloudState(): Promise<KaraCloudState | null> {
