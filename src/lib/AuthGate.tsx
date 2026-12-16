@@ -68,6 +68,9 @@ export default function AuthGate({ children }: { children: ReactNode }) {
           localStorage.setItem(key("kara-decor"), JSON.stringify(cloud.decor ?? []));
           localStorage.setItem(key("kara-room-placements"), JSON.stringify(cloud.roomPlacements ?? []));
           localStorage.setItem(key("kara-journal"), JSON.stringify(cloud.entries ?? []));
+          localStorage.setItem(key("kara-auntie-letters"), JSON.stringify(cloud.auntieLetters ?? []));
+          localStorage.setItem(key("kara-grand-treasure-claimed"), JSON.stringify(cloud.grandTreasureClaimed ?? false));
+          localStorage.setItem(key("kara-sound-enabled"), JSON.stringify(cloud.soundEnabled ?? true));
         }
       } catch (error) {
         console.error("Could not load Kara profile/cloud state:", error);
