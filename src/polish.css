@@ -741,3 +741,34 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .explore-mission-final{padding:9px}
  .mission-experience-final{padding:15px!important;border-radius:19px!important}
 }
+
+/* Stage 14 — Modal, toast and treasure moments */
+.modal-editorial{z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(38,53,48,.48);backdrop-filter:blur(7px);animation:modalFadeIn .2s ease-out}
+.modal-card-editorial{position:relative;width:min(100%,510px);max-height:min(88dvh,760px);overflow:auto;padding:clamp(22px,4vw,34px)!important;border:1px solid #E7E3D8!important;border-radius:25px!important;background:#FFFEFA!important;box-shadow:0 22px 70px rgba(31,48,41,.2)!important;text-align:center}
+.modal-card-editorial:before{content:"✦  ♡  ✦";display:block;margin-bottom:14px;color:#D6B96F;font-size:13px;letter-spacing:8px}
+.modal-card-editorial>.big-emoji{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 13px;border:1px solid #E7E8DD;border-radius:26px;background:#F1F5EA;font-size:47px}
+.modal-card-editorial>.kicker{color:#879582;letter-spacing:1.7px}
+.modal-card-editorial h2{margin:9px 0 12px;color:#40584A;font-family:Georgia,serif;font-size:clamp(23px,4vw,31px);line-height:1.2}
+.modal-card-editorial>p{color:#748176;font-size:12px;line-height:1.8}
+.modal-card-editorial>button{margin:8px 4px 0;border-radius:99px!important;padding:12px 18px!important}
+.modal-card-editorial>button.secondary{border:1px solid #E3E8E0!important;background:#F5F6F1!important;color:#6F7D70!important}
+.grand-treasure-overlay{background:rgba(38,48,45,.62)}
+.grand-treasure-modal{border-color:#E8D9B5!important;background:#FFFCF3!important}
+.grand-treasure-modal>.big-emoji{background:#FFF2D4;border-color:#F0E1B8}
+.grand-treasure-modal h2{color:#735C32}
+.grand-rewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0;padding:13px;border:1px solid #EEE4CC;border-radius:17px;background:#FFF8E9}
+.grand-rewards p{display:flex;align-items:center;justify-content:center;min-height:45px;margin:0;padding:8px;border:1px solid #F0E8D7;border-radius:11px;background:#FFFEFA;color:#796A4D;font-size:10px;font-weight:800;line-height:1.45}
+.toast-editorial{position:fixed;z-index:110;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));left:16px;width:min(440px,calc(100% - 32px));margin-inline:auto;padding:15px 18px;border:1px solid #E7DFC8;border-radius:17px;background:#FFFCF2;color:#6D6044;box-shadow:0 12px 35px rgba(53,72,60,.14);font-size:12px;line-height:1.6;text-align:center;animation:toastPop .22s ease-out;cursor:pointer}
+@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes toastPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.modal-editorial,.toast-editorial{animation:none}}
+@media(max-width:700px){
+ .modal-editorial{align-items:flex-end;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+ .modal-card-editorial{max-height:88dvh;padding:23px 17px!important;border-radius:23px 23px 17px 17px!important}
+ .modal-card-editorial>.big-emoji{width:74px;height:74px;font-size:40px}
+ .modal-card-editorial h2{font-size:24px}
+ .modal-card-editorial>p{font-size:11px}
+ .grand-rewards{gap:6px;padding:9px}
+ .grand-rewards p{font-size:9px;min-height:43px}
+ .toast-editorial{bottom:calc(88px + env(safe-area-inset-bottom));font-size:11px}
+}
