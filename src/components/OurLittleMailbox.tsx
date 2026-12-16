@@ -4,11 +4,13 @@ import { supabase } from "../lib/supabase";
 type Role = "auntie" | "kara";
 type Post = { id:string; author_role:Role; body:string; image_url:string|null; display_image_url?:string|null; created_at:string };
 type Comment = { id:string; post_id:string; author_role:Role; body:string; created_at:string };
+type Notice = { id:string; actor_role:Role; activity_type:string; created_at:string; read_at:string|null };
 
 export default function OurLittleMailbox() {
   const [role,setRole]=useState<Role|null>(null);
   const [posts,setPosts]=useState<Post[]>([]);
   const [comments,setComments]=useState<Comment[]>([]);
+  const [notifications,setNotifications]=useState<Notice[]>([]);
   const [draft,setDraft]=useState("");
   const [photo,setPhoto]=useState<File|null>(null);
   const [commentDrafts,setCommentDrafts]=useState<Record<string,string>>({});
@@ -34,6 +36,8 @@ export default function OurLittleMailbox() {
     if(commentError){setNotice("Komentar belum bisa dimuat.");return;}
     setPosts(signedPosts as Post[]);
     setComments((commentRows||[]) as Comment[]);
+    const {data:noticeRows}=await supabase.from("kara_wall_notifications").select("id,actor_role,activity_type,created_at,read_at").order("created_at",{ascending:false}).limit(20);
+    setNotifications((noticeRows||[]) as Notice[]);
     setNotice("Ruang Auntie dan Kara siap 💌");
   },[]);
 
@@ -81,6 +85,7 @@ export default function OurLittleMailbox() {
     <div className="kicker">A PRIVATE SPACE FOR TWO</div><h2>💌 Our Little Mailbox</h2>
     <p>Ruang kecil Auntie dan Kara untuk berbagi surat, permintaan, foto, dan balasan.</p>
     {!role ? <div className="mailbox-status">{notice}<p>Masuk menggunakan akun yang sudah disiapkan.</p></div> : <>
+      {notifications.length>0&&<div className="mailbox-notifications"><h3>🔔 Aktivitas terbaru</h3>{notifications.slice(0,5).map(n=><div className="wall-comment" key={n.id}><b>{n.actor_role==="auntie"?"💙 Auntie":"🌷 Kara"}</b><span>{n.activity_type==="new_post"?"membagikan surat baru":"membalas sebuah surat"}</span><small>{new Date(n.created_at).toLocaleString("id-ID")}</small></div>)}</div>}
       <div className="mailbox-compose">
         <h3>✍️ Tulis surat atau permintaan</h3>
         <textarea rows={4} value={draft} onChange={e=>setDraft(e.target.value)} placeholder={role==="auntie"?"Hai Kara, hari ini Auntie mau cerita...":"Hai Auntie! Aku ingin meminta sesuatu..."}/>
