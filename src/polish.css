@@ -317,3 +317,35 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .mission-experience>h2{font-size:22px;margin-bottom:17px}
  .mission-experience>section:not(.panel)>p{font-size:11px}
 }
+
+/* Stage 05 — Mood Corner */
+.mood-heading{position:relative;padding:clamp(20px,4vw,34px)!important;border:1px solid #E8E7DF;border-radius:25px;background:#F7F3E9;margin-bottom:18px!important}
+.mood-heading:after{content:"☁️  ✦  ☀️";position:absolute;right:clamp(16px,4vw,34px);bottom:17px;color:#B7B9A7;font-size:clamp(19px,3vw,29px);letter-spacing:8px}
+.mood-heading h1{max-width:620px;color:#35483C;letter-spacing:-1.1px}
+.mood-heading p{max-width:540px;color:#68786C}
+.mood-choice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+.mood-choice-grid .mood-choice{display:flex;min-height:105px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:13px 8px;border:1px solid #E7E8E1;border-radius:19px;background:#FFFEFA;color:#46574D;font-size:27px;box-shadow:0 4px 12px rgba(53,72,60,.035);transition:transform .18s,border-color .18s,background .18s}
+.mood-choice-grid .mood-choice b{font-size:10px;line-height:1.3;text-align:center}
+.mood-choice-grid .mood-choice.selected{border:2px solid #8FA38B;background:#EEF3EA;transform:translateY(-3px);box-shadow:0 8px 18px rgba(80,111,79,.09)}
+.mood-note-panel{position:relative;overflow:hidden;padding:clamp(19px,4vw,30px)!important;border:1px solid #E7E4D8!important;border-radius:23px!important;background:#F5EFD9!important}
+.mood-note-panel:after{content:"✿";position:absolute;right:20px;top:4px;color:#D9C98D;font-size:65px;opacity:.6}
+.mood-note-panel .kicker{color:#8E8055}
+.mood-note-panel h2{position:relative;z-index:1;color:#495746;font-size:clamp(19px,3vw,24px)}
+.mood-note-panel p{position:relative;z-index:1;max-width:650px;color:#5F6C5B;font-size:14px;line-height:1.8}
+.mood-note-panel button{border-radius:999px!important;background:#536B55!important;color:white!important;padding:10px 17px!important;font-size:11px!important}
+.mood-journal-panel{margin-top:17px;padding:clamp(18px,4vw,28px)!important;border:1px solid #E6E8E1!important;border-radius:23px!important;background:#FFFEFA!important}
+.mood-journal-panel h2{color:#35483C;font-size:clamp(18px,3vw,23px)}
+.mood-journal-panel textarea{min-height:115px;border:1px solid #E2E6DE;border-radius:15px;background:#FAFAF6;padding:14px;font:inherit;line-height:1.6}
+.mood-journal-panel>button{border-radius:999px!important;padding:11px 18px!important}
+.mood-journal-panel .private-note{padding:10px 12px;border-radius:12px;background:#F3F4EF;color:#788176;font-size:10px}
+.mood-journal-panel .entry{margin-top:10px;padding:14px;border:1px solid #E9EAE4;border-radius:15px;background:#FAFAF6}
+.mood-journal-panel .entry p{white-space:pre-wrap;line-height:1.65;color:#68766B}
+@media(max-width:700px){
+ .mood-heading{border-radius:20px;padding:19px!important}
+ .mood-heading:after{font-size:17px;letter-spacing:3px;bottom:12px}
+ .mood-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .mood-choice-grid .mood-choice{min-height:91px;border-radius:15px;font-size:24px}
+ .mood-choice-grid .mood-choice b{font-size:9px}
+ .mood-note-panel,.mood-journal-panel{border-radius:19px!important}
+ .mood-note-panel p{font-size:12px}
+}
