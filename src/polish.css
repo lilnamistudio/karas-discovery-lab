@@ -680,3 +680,64 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .art-astronaut{font-size:49px}
  .home-feature-grid .feature-card{min-height:145px}
 }
+
+/* Stage 13 — Discovery Universe */
+.explore-heading-final{padding:clamp(21px,4vw,34px)!important;margin:8px 0 18px!important;border:1px solid #DCE7E9;border-radius:24px;background:#EDF4F2}
+.explore-heading-final h1{max-width:720px;color:#354D50;letter-spacing:-1.1px}
+.explore-heading-final h1 span{color:#D4A94F}
+.explore-heading-final p{max-width:620px;color:#708486;line-height:1.75}
+.explore-summary-final{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;margin:18px 0 22px;padding:22px 25px;border:1px solid #DDE8E3;border-radius:22px;background:#F2F6EF}
+.explore-summary-final .explore-summary-copy h2{margin:6px 0;color:#405B4B;font-family:Georgia,serif;font-size:clamp(20px,3vw,26px)}
+.explore-summary-final .explore-summary-copy p{max-width:590px;margin:0;color:#788779;font-size:11px;line-height:1.7}
+.explore-summary-final .explore-total{grid-column:2;grid-row:1;min-width:105px;padding:10px 14px;border:1px solid #E1E8D9;border-radius:16px;background:#FFFEFA;text-align:center}
+.explore-summary-final .explore-total>b{display:block;color:#526E54;font-size:27px;line-height:1.2}
+.explore-summary-final .explore-total>b span{color:#A0AC9D;font-size:15px}
+.explore-summary-final .explore-total small{color:#8A9789;font-size:9px}
+.explore-summary-final .explore-total-progress{grid-column:1/-1}
+.explore-summary-final .explore-total-progress .progress{height:8px;overflow:hidden;border-radius:99px;background:#E2EADF}
+.explore-summary-final .explore-total-progress .progress span{display:block;height:100%;border-radius:99px;background:#91A88A;transition:width .25s}
+.explore-world-grid-final{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.explore-world-card-final{display:flex;min-width:0;flex-direction:column;overflow:hidden;padding:18px;border:1px solid #E4E8E0;border-radius:21px;background:#FFFEFA;box-shadow:0 5px 17px rgba(53,72,60,.045)}
+.explore-world-card-final.world-tone-0{background:#F1F6FC}.explore-world-card-final.world-tone-1{background:#F4F1FA}.explore-world-card-final.world-tone-2{background:#EFF5EC}.explore-world-card-final.world-tone-3{background:#FFF7E5}.explore-world-card-final.world-tone-4{background:#EDF5F1}.explore-world-card-final.world-tone-5{background:#FBF0F1}
+.explore-world-card-final .explore-world-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.explore-world-card-final .explore-world-icon{display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(94,115,111,.1);border-radius:17px;background:rgba(255,255,255,.72);font-size:29px}
+.explore-world-card-final .explore-world-index{padding:6px 9px;border:1px solid rgba(105,124,112,.12);border-radius:99px;background:rgba(255,255,255,.55);color:#829084;font-size:8px;font-weight:950;letter-spacing:1px}
+.explore-world-card-final .explore-world-copy{min-height:83px;padding-top:12px}
+.explore-world-card-final .explore-world-copy h2{margin:0 0 5px;color:#40564D;font-family:Georgia,serif;font-size:20px}
+.explore-world-card-final .explore-world-copy p{margin:0;color:#78877E;font-size:10px;line-height:1.65}
+.explore-world-card-final .explore-world-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(104,124,111,.13);border-bottom:1px solid rgba(104,124,111,.13)}
+.explore-world-card-final .explore-world-progress b,.explore-world-card-final .explore-world-progress small{display:block}
+.explore-world-card-final .explore-world-progress b{color:#596E5D;font-size:10px}
+.explore-world-card-final .explore-world-progress small{margin-top:3px;color:#879388;font-size:8px}
+.explore-world-card-final .world-progress-track{width:78px;height:6px;flex:none;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.85)}
+.explore-world-card-final .world-progress-track i{display:block;height:100%;border-radius:99px;background:#91A88A}
+.explore-mission-list-final{display:grid;gap:7px;padding-top:12px}
+.explore-mission-final{display:flex;width:100%;min-width:0;align-items:center;gap:10px;padding:10px;border:1px solid rgba(115,132,119,.13);border-radius:13px;background:rgba(255,255,255,.78);text-align:left;transition:transform .16s,border-color .16s,background .16s}
+.explore-mission-final:hover:not(:disabled){transform:translateX(2px);border-color:#B8CDB8;background:#fff}
+.explore-mission-final .mission-number{display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:10px;background:#EDF1EA;color:#71836F;font-size:10px;font-weight:950}
+.explore-mission-final .mission-name{display:block;min-width:0;flex:1;overflow-wrap:anywhere;color:#526558;font-size:10px;font-weight:900}
+.explore-mission-final .mission-name small{display:block;margin-top:3px;color:#909B91;font-size:8px;font-weight:600}
+.explore-mission-final .mission-arrow{color:#93A18F;font-size:16px}
+.explore-mission-final.done{border-color:#D7E6D5;background:#F5FAF2}
+.explore-mission-final.done .mission-number{background:#DDEBDD;color:#557A58}
+.mission-experience-final{max-width:820px;margin:0 auto;padding:clamp(16px,3vw,26px)!important;border:1px solid #E1E8E1!important;border-radius:23px!important;background:#FFFEFA!important}
+.mission-experience-final>.mission-experience-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mission-experience-final .mission-step-track{margin:14px 0}
+.mission-experience-final>.big-emoji{display:grid;place-items:center;width:76px;height:76px;margin:15px auto;border:1px solid #E6E9DE;border-radius:22px;background:#F2F5EB;font-size:42px}
+.mission-experience-final>h2{text-align:center;color:#40594B;font-family:Georgia,serif}
+@media(max-width:700px){
+ .explore-heading-final{padding:19px!important;border-radius:19px}
+ .explore-summary-final{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:16px;border-radius:18px}
+ .explore-summary-final .explore-summary-copy h2{font-size:19px}
+ .explore-summary-final .explore-summary-copy p{font-size:9px}
+ .explore-summary-final .explore-total{min-width:75px;padding:8px}
+ .explore-summary-final .explore-total>b{font-size:23px}
+ .explore-world-grid-final{grid-template-columns:minmax(0,1fr);gap:11px}
+ .explore-world-card-final{padding:14px;border-radius:18px}
+ .explore-world-card-final .explore-world-copy{min-height:0;padding:10px 0}
+ .explore-world-card-final .explore-world-copy h2{font-size:18px}
+ .explore-world-card-final .explore-world-copy p{font-size:9px}
+ .explore-world-card-final .explore-world-progress{padding:9px 0}
+ .explore-mission-final{padding:9px}
+ .mission-experience-final{padding:15px!important;border-radius:19px!important}
+}
