@@ -69,7 +69,8 @@ const letter = [
   "Jangan buru-buru besar, ya. Nikmati masa kecil Kara, bermainlah, tertawalah, belajar hal baru, dan simpan banyak cerita indah. You don't have to rush. Just enjoy being you."
 ];
 const facts = ["Satu hari di Venus lebih lama daripada satu tahunnya! / A day on Venus is longer than its year!", "Gurita punya tiga jantung! / Octopuses have three hearts!", "Lebah bisa mengenali pola wajah! / Bees can recognize face patterns!", "Ada bintang yang ukurannya jauh lebih besar daripada Matahari! / Some stars are much bigger than our Sun!"];
-function read<T,>(key: string, fallback: T): T { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) as T : fallback; } catch { return fallback; } }
+function storageKey(key: string): string { const owner = localStorage.getItem("kara-active-user-id"); return owner ? `kara:${owner}:${key}` : key; }
+function read<T,>(key: string, fallback: T): T { try { const v = localStorage.getItem(storageKey(key)); return v ? JSON.parse(v) as T : fallback; } catch { return fallback; } }
 function App() {
   const [page, setPage] = useState<Page>("home");
   const [soundEnabled, setSoundEnabled] = useState(() => read("kara-sound-enabled", true));
@@ -148,20 +149,20 @@ function App() {
   const [letterDraft, setLetterDraft] = useState("");
   const [letterTitle, setLetterTitle] = useState("");
   const [auntieLetters, setAuntieLetters] = useState<AuntieLetter[]>(() => read("kara-auntie-letters", []));
-  const [letterOpen, setLetterOpen] = useState(() => !localStorage.getItem("kara-letter-seen"));
+  const [letterOpen, setLetterOpen] = useState(() => !localStorage.getItem(storageKey("kara-letter-seen")));
   const [treasure, setTreasure] = useState("");
   const [grandTreasureClaimed, setGrandTreasureClaimed] = useState<boolean>(() => read("kara-grand-treasure-claimed", false));
   const [grandTreasureOpen, setGrandTreasureOpen] = useState(false);
-  useEffect(() => { localStorage.setItem("kara-sound-enabled", JSON.stringify(soundEnabled)); }, [soundEnabled]);
-  useEffect(() => { localStorage.setItem("kara-xp", JSON.stringify(xp)); }, [xp]);
-  useEffect(() => { localStorage.setItem("kara-coins", JSON.stringify(coins)); }, [coins]);
-  useEffect(() => { localStorage.setItem("kara-done", JSON.stringify(done)); }, [done]);
-  useEffect(() => { localStorage.setItem("kara-decor", JSON.stringify(decor)); }, [decor]);
-  useEffect(() => { localStorage.setItem("kara-room-placements", JSON.stringify(roomPlacements)); }, [roomPlacements]);
-  useEffect(() => { localStorage.setItem("kara-journal", JSON.stringify(entries)); }, [entries]);
-  useEffect(() => { try { localStorage.setItem("kara-photos", JSON.stringify(photos)); } catch { /* local photo storage can fill up */ } }, [photos]);
-  useEffect(() => { localStorage.setItem("kara-auntie-letters", JSON.stringify(auntieLetters)); }, [auntieLetters]);
-  useEffect(() => { localStorage.setItem("kara-grand-treasure-claimed", JSON.stringify(grandTreasureClaimed)); }, [grandTreasureClaimed]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-sound-enabled"), JSON.stringify(soundEnabled)); }, [soundEnabled]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-xp"), JSON.stringify(xp)); }, [xp]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-coins"), JSON.stringify(coins)); }, [coins]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-done"), JSON.stringify(done)); }, [done]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-decor"), JSON.stringify(decor)); }, [decor]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-room-placements"), JSON.stringify(roomPlacements)); }, [roomPlacements]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-journal"), JSON.stringify(entries)); }, [entries]);
+  useEffect(() => { try { localStorage.setItem(storageKey("kara-photos"), JSON.stringify(photos)); } catch { /* local photo storage can fill up */ } }, [photos]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-auntie-letters"), JSON.stringify(auntieLetters)); }, [auntieLetters]);
+  useEffect(() => { localStorage.setItem(storageKey("kara-grand-treasure-claimed"), JSON.stringify(grandTreasureClaimed)); }, [grandTreasureClaimed]);
   useEffect(() => {
     void saveKaraCloudState({ xp, coins, done, decor, entries, roomPlacements }).catch(error => {
       console.error("Kara cloud sync failed:", error);
@@ -423,7 +424,7 @@ function App() {
       {page==="auntie" && <><div className="page-heading"><div className="kicker">A LITTLE PLACE FROM AUNTIE</div><h1>From Auntie / Dari Auntie 💌</h1><p>A little box full of love, wishes, and memories.</p></div><OurLittleMailbox /><section className="panel letter-card"><div className="big-emoji">💌</div><h2>To My Sweet Kara — Happy Birthday, my little explorer!</h2>{letter.map((p,i)=><p key={i}>{p}</p>)}<p><b>Auntie loves you, always. Happy birthday, Kara. Auntie is always cheering for you! 💙</b></p><p>With all my love and prayers,<br/>Your Auntie ♡</p></section><div className="grid two"><button className="feature-card yellow" onClick={()=>setLetterOpen(true)}>🎁<b>A Little Box of Love</b><small>Open your special gift / Buka hadiahmu</small></button><button className="feature-card pink" onClick={()=>setTreasure("Auntie's secret message: You are loved, always. 💙")}>💌<b>Secret Message / Pesan Rahasia</b><small>{treasure||"A little surprise from Auntie"}</small></button></div><section className="panel auntie-letter-manager"><div className="kicker">AUNTIE LETTER STUDIO</div><h3>💌 Tulis surat baru untuk Kara</h3><input value={letterTitle} onChange={e=>setLetterTitle(e.target.value)} placeholder="Judul surat / Letter title"/><textarea value={letterDraft} onChange={e=>setLetterDraft(e.target.value)} rows={4} placeholder="Hai Kara sayang..."/><button disabled={!letterTitle.trim()||!letterDraft.trim()} onClick={publishAuntieLetter}>Terbitkan surat / Publish letter</button>{auntieLetters.length>0&&<><h3>Surat yang sudah diterbitkan</h3>{auntieLetters.map(item=><article className="entry" key={item.id}><b>{item.title}</b><small>{item.date}</small><p>{item.body}</p><button className="secondary" onClick={()=>setAuntieLetters(auntieLetters.filter(x=>x.id!==item.id))}>Hapus surat</button></article>)}</>}</section><div className="panel"><h3>Open When Letters / Surat Saat...</h3><details><summary>When you miss Auntie / Saat kangen Auntie</summary><p>Auntie juga kangen Kara. Ingat ya, jarak tidak membuat doa dan sayang Auntie berkurang. 💙</p></details><details><summary>When you feel unsure / Saat ragu</summary><p>Pelan-pelan saja. Kamu tidak harus tahu semua jawabannya hari ini.</p></details><details><summary>When you need a hug / Saat butuh peluk</summary><p>Anggap ini pelukan hangat dari Auntie. You are loved.</p></details></div></>}
     </main>
     <nav className="bottom-nav">{nav.map(n=><button key={n.id} className={page===n.id?"active":""} onClick={()=>go(n.id)}><span>{n.icon}</span><b>{n.idText}</b><small>{n.en}</small></button>)}</nav>
-    {letterOpen&&<div className="modal"><div className="modal-card"><div className="big-emoji">💙💌</div><div className="kicker">A LITTLE GIFT FROM AUNTIE</div><h2>To My Sweet Kara — Happy Birthday!</h2>{letter.slice(0,3).map((p,i)=><p key={i}>{p}</p>)}<button onClick={()=>{setLetterOpen(false);localStorage.setItem("kara-letter-seen","yes")}}>Buka hadiahku / Start exploring →</button></div></div>}
+    {letterOpen&&<div className="modal"><div className="modal-card"><div className="big-emoji">💙💌</div><div className="kicker">A LITTLE GIFT FROM AUNTIE</div><h2>To My Sweet Kara — Happy Birthday!</h2>{letter.slice(0,3).map((p,i)=><p key={i}>{p}</p>)}<button onClick={()=>{setLetterOpen(false);localStorage.setItem(storageKey("kara-letter-seen","yes")}}>Buka hadiahku / Start exploring →</button></div></div>}
     {treasure&&<div className="toast" onClick={()=>setTreasure("")}>{treasure} · Tap to close</div>}{grandTreasureOpen&&<div className="modal"><div className="modal-card grand-treasure-modal"><div className="big-emoji">🗝️✨🎂</div><div className="kicker">ALL 18 MISSIONS COMPLETE</div><h2>Grand Birthday Treasure!</h2><p>Kara berhasil menjelajahi seluruh dunia! Peti rahasia terbuka dan hadiah legendaris jadi milikmu.</p><div className="grand-rewards"><p>🏅 Explorer Certificate</p><p>🌟 Legendary Explorer Badge</p><p>🪙 1.000 Birthday Coins</p><p>🏡 Exclusive Birthday Room Set</p><p>📖 Special Memory Page</p><p>💌 Auntie Birthday Letter</p></div><button onClick={()=>setGrandTreasureOpen(false)}>Yay! Terima kasih, Auntie! 💙</button></div></div>}
   </div>;
 }
