@@ -35,30 +35,40 @@ export default function AuthGate({ children }: { children: ReactNode }) {
     setCloudReady(false);
     (async()=>{
       try{
-        const {data:row,error}=await supabase.from("profiles").select("display_name,role").eq("id",session.user.id).single();
-        if(error)throw error;
-        if(!row||!["auntie","explorer"].includes(row.role))throw new Error("Akun ini belum memiliki profil Auntie atau Kara.");
+        const {data:row,error:profileError}=await supabase.from("profiles").select("display_name,role").eq("id",session.user.id).single();
+        if(profileError)throw new Error("Profil gagal dibaca: "+profileError.message);
+        if(!row||!["auntie","explorer"].includes(row.role))throw new Error("Profil akun tidak ditemukan atau role tidak valid.");
         const activeProfile=row as Profile;
         if(!alive)return;
         localStorage.setItem("kara-active-user-id",session.user.id);
         setProfile(activeProfile);
-        const cloud=await loadKaraCloudState();
-        if(!alive)return;
-        const key=(name:string)=>`kara:${session.user.id}:${name}`;
-        if(cloud){
-          localStorage.setItem(key("kara-xp"),JSON.stringify(cloud.xp??0));
-          localStorage.setItem(key("kara-coins"),JSON.stringify(cloud.coins??0));
-          localStorage.setItem(key("kara-done"),JSON.stringify(cloud.done??[]));
-          localStorage.setItem(key("kara-decor"),JSON.stringify(cloud.decor??[]));
-          localStorage.setItem(key("kara-room-placements"),JSON.stringify(cloud.roomPlacements??[]));
-          localStorage.setItem(key("kara-journal"),JSON.stringify(cloud.entries??[]));
-          localStorage.setItem(key("kara-auntie-letters"),JSON.stringify(cloud.auntieLetters??[]));
-          localStorage.setItem(key("kara-grand-treasure-claimed"),JSON.stringify(cloud.grandTreasureClaimed??false));
-          localStorage.setItem(key("kara-sound-enabled"),JSON.stringify(cloud.soundEnabled??true));
+        setMessage("");
+        try{
+          const cloud=await loadKaraCloudState();
+          if(!alive)return;
+          const key=(name:string)=>`kara:${session.user.id}:${name}`;
+          if(cloud){
+            localStorage.setItem(key("kara-xp"),JSON.stringify(cloud.xp??0));
+            localStorage.setItem(key("kara-coins"),JSON.stringify(cloud.coins??0));
+            localStorage.setItem(key("kara-done"),JSON.stringify(cloud.done??[]));
+            localStorage.setItem(key("kara-decor"),JSON.stringify(cloud.decor??[]));
+            localStorage.setItem(key("kara-room-placements"),JSON.stringify(cloud.roomPlacements??[]));
+            localStorage.setItem(key("kara-journal"),JSON.stringify(cloud.entries??[]));
+            localStorage.setItem(key("kara-auntie-letters"),JSON.stringify(cloud.auntieLetters??[]));
+            localStorage.setItem(key("kara-grand-treasure-claimed"),JSON.stringify(cloud.grandTreasureClaimed??false));
+            localStorage.setItem(key("kara-sound-enabled"),JSON.stringify(cloud.soundEnabled??true));
+          }else{
+            console.info("No cloud state exists yet for this account; local account data will be used.");
+          }
+        }catch(cloudError){
+          const detail=cloudError instanceof Error?cloudError.message:String((cloudError as {message?:string})?.message||cloudError);
+          console.error("Cloud state load failed; allowing account access:",cloudError);
+          if(alive)setMessage("Data cloud belum termuat: "+detail+". Kamu tetap bisa masuk, tetapi sinkronisasi perlu diperiksa.");
         }
       }catch(error){
-        console.error("Cloud profile load failed:",error);
-        if(alive){setProfile(null);localStorage.removeItem("kara-active-user-id");setMessage(error instanceof Error?error.message:"Profil atau data cloud belum bisa dimuat.");}
+        const detail=error instanceof Error?error.message:String((error as {message?:string})?.message||error);
+        console.error("Profile load failed:",error);
+        if(alive){setProfile(null);localStorage.removeItem("kara-active-user-id");setMessage(detail||"Profil akun belum bisa dimuat.");}
       }finally{if(alive)setCloudReady(true);}
     })();
     return ()=>{alive=false;};
@@ -106,5 +116,5 @@ export default function AuthGate({ children }: { children: ReactNode }) {
       <button disabled={busy}>{busy?"Memeriksa…":mode==="auntie"?"Masuk sebagai Auntie":"Masuk sebagai Kara"}</button>
     </form>{message&&<p className="auth-message">{message}</p>}<small>{mode==="kara"?"Jika PIN belum disiapkan, Auntie perlu masuk dan membuat PIN Kara terlebih dahulu.":"Akun Auntie menggunakan email yang sudah terdaftar."}</small>
   </section></div>;
-  return <>{children}<div className="account-chip">{profile?.display_name} · {profile?.role==="auntie"?"Auntie":"Kara"}</div>{profile?.role==="auntie"&&<details className="pin-settings" style={{position:"fixed",top:"112px",right:"12px",zIndex:9999,width:"min(320px, calc(100vw - 24px))",background:"#fffdf6",border:"2px solid #d7e5f5",borderRadius:"14px",padding:"12px",boxShadow:"0 6px 24px rgba(20,50,90,.2)"}}><summary style={{cursor:"pointer",fontWeight:700,color:"#204675"}}>🔐 Atur PIN login Kara</summary><form onSubmit={savePin} style={{display:"grid",gap:"8px",marginTop:"12px"}}><label>PIN baru (8 digit)</label><input inputMode="numeric" pattern="[0-9]{8}" maxLength={8} required value={newPin} onChange={e=>setNewPin(e.target.value.replace(/\D/g,"").slice(0,8))}/><label>Ulangi PIN</label><input inputMode="numeric" pattern="[0-9]{8}" maxLength={8} required value={confirmPin} onChange={e=>setConfirmPin(e.target.value.replace(/\D/g,"").slice(0,8))}/><button disabled={busy||newPin.length!==8||confirmPin.length!==8}>Simpan PIN Kara</button></form>{message&&<small>{message}</small>}</details>}<button className="signout-button" onClick={()=>{void supabase.auth.signOut();}}>Keluar</button></>;
+  return <>{children}<div className="account-chip">{profile?.display_name} · {profile?.role==="auntie"?"Auntie":"Kara"}</div>{message&&<div role="status" style={{position:"fixed",top:"62px",left:"12px",right:"12px",zIndex:9998,background:"#fff4d8",color:"#684b12",padding:"10px 14px",borderRadius:"12px",fontSize:"13px"}}>{message}</div>}{profile?.role==="auntie"&&<details className="pin-settings" style={{position:"fixed",top:"112px",right:"12px",zIndex:9999,width:"min(320px, calc(100vw - 24px))",background:"#fffdf6",border:"2px solid #d7e5f5",borderRadius:"14px",padding:"12px",boxShadow:"0 6px 24px rgba(20,50,90,.2)"}}><summary style={{cursor:"pointer",fontWeight:700,color:"#204675"}}>🔐 Atur PIN login Kara</summary><form onSubmit={savePin} style={{display:"grid",gap:"8px",marginTop:"12px"}}><label>PIN baru (8 digit)</label><input inputMode="numeric" pattern="[0-9]{8}" maxLength={8} required value={newPin} onChange={e=>setNewPin(e.target.value.replace(/\D/g,"").slice(0,8))}/><label>Ulangi PIN</label><input inputMode="numeric" pattern="[0-9]{8}" maxLength={8} required value={confirmPin} onChange={e=>setConfirmPin(e.target.value.replace(/\D/g,"").slice(0,8))}/><button disabled={busy||newPin.length!==8||confirmPin.length!==8}>Simpan PIN Kara</button></form>{message&&<small>{message}</small>}</details>}<button className="signout-button" onClick={()=>{void supabase.auth.signOut();}}>Keluar</button></>;
 }
