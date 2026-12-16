@@ -288,3 +288,32 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .explore-mission-list{gap:6px;padding-top:9px}
  .explore-mission{padding:8px 9px}
 }
+
+/* Stage 04 — Shared mission experience */
+.mission-experience{position:relative;overflow:hidden;padding:clamp(17px,3vw,30px)!important;border:1px solid #E5E7E5!important;border-radius:25px!important;background:#FFFEFA!important;box-shadow:0 10px 30px rgba(42,57,73,.055)}
+.mission-experience:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#8FAE9B 0 24%,#F1D47B 24% 49%,#A9C8E2 49% 74%,#E8A6B2 74%)}
+.mission-experience>.mission-back{margin:5px 0 17px!important;border-radius:999px!important;font-size:10px!important}
+.mission-experience-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;color:#667B8B;font-size:9px;font-weight:1000;letter-spacing:.7px;text-transform:uppercase}
+.mission-experience-top span:last-child{padding:6px 9px;border-radius:99px;background:#F0F4F0;color:#6A806C;font-size:8px}
+.mission-step-track{display:flex;gap:6px;margin:0 0 17px}
+.mission-step-track i{height:5px;flex:1;border-radius:99px;background:#E9ECEC}
+.mission-step-track i.active{background:#8FA38B}
+.mission-experience>.big-emoji{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 10px;border:1px solid #E6E9E4;border-radius:23px;background:#F5F5EF;font-size:39px}
+.mission-experience>.kicker{text-align:center;color:#83918C;font-size:9px;letter-spacing:1.2px}
+.mission-experience>h2{text-align:center;max-width:700px;margin:7px auto 22px;color:#293B4A;font-size:clamp(21px,3vw,29px);line-height:1.2;letter-spacing:-.7px}
+.mission-experience>section:not(.panel){margin-top:16px}
+.mission-experience>section:not(.panel)>h3{font-size:clamp(18px,2.5vw,23px);line-height:1.25;letter-spacing:-.4px;color:#293B4A}
+.mission-experience>section:not(.panel)>p{max-width:720px;line-height:1.75;color:#697C8C;font-size:12px}
+.mission-experience .football-brief,.mission-experience .ai-brief,.mission-experience .space-brief,.mission-experience .master-brief,.mission-experience .whatif-brief,.mission-experience .planet-brief,.mission-experience .guided-brief{border-radius:16px}
+.mission-experience .football-round,.mission-experience .ai-case-art,.mission-experience .space-scene,.mission-experience .master-board,.mission-experience .whatif-scene,.mission-experience .planet-scene,.mission-experience .guided-fact{border-radius:17px}
+.mission-experience button{transition:transform .16s ease,box-shadow .16s ease}
+.mission-experience button:focus-visible{outline:3px solid #A9C8E2;outline-offset:3px}
+.mission-experience button:disabled{cursor:not-allowed;opacity:.58}
+@media(max-width:700px){
+ .mission-experience{padding:15px!important;border-radius:20px!important}
+ .mission-experience>.mission-back{font-size:9px!important;margin-bottom:14px!important}
+ .mission-experience-top{font-size:8px}
+ .mission-experience>.big-emoji{width:63px;height:63px;border-radius:19px;font-size:33px}
+ .mission-experience>h2{font-size:22px;margin-bottom:17px}
+ .mission-experience>section:not(.panel)>p{font-size:11px}
+}
