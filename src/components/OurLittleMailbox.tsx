@@ -12,21 +12,24 @@ export default function OurLittleMailbox() {
   const [draft,setDraft]=useState("");
   const [imageUrl,setImageUrl]=useState("");
   const [commentDrafts,setCommentDrafts]=useState<Record<string,string>>({});
-  const [notice,setNotice]=useState("Masuk menggunakan akun yang sudah disiapkan Auntie.");
+  const [notice,setNotice]=useState("Masuk sebagai Auntie atau Kara untuk membuka ruang privat.");
   const [busy,setBusy]=useState(false);
 
   const refresh=useCallback(async()=>{
-    const {data:{session}}=await supabase.auth.getSession();
-    if(!session?.user.email){setRole(null);return;}
-    const {data:allowed,error:allowError}=await supabase.from("kara_mailbox_allowed_users").select("role").eq("email",session.user.email.toLowerCase()).maybeSingle();
-    if(allowError||!allowed){setRole(null);setNotice("Akun ini belum diberi akses ke ruang privat.");return;}
-    const activeRole=allowed.role as Role;
+    const {data:{user},error:userError}=await supabase.auth.getUser();
+    if(userError||!user){setRole(null);return;}
+    const {data:profile,error:profileError}=await supabase.from("profiles").select("role").eq("id",user.id).single();
+    if(profileError||!profile){setRole(null);setNotice("Profil akun belum ditemukan.");return;}
+    const activeRole:Role=profile.role==="auntie"?"auntie":"kara";
+    if(!["auntie","explorer"].includes(profile.role)){setRole(null);setNotice("Akun ini tidak memiliki akses ke ruang privat.");return;}
     setRole(activeRole);
-    const {data:postRows,error}=await supabase.from("kara_wall_posts").select("*").order("created_at",{ascending:false});
-    if(error){setNotice("Belum bisa memuat postingan. Database perlu disiapkan.");return;}
+    const {data:postRows,error:postError}=await supabase.from("kara_wall_posts").select("*").order("created_at",{ascending:false});
+    if(postError){setNotice("Feed belum siap. Coba muat ulang sebentar lagi.");return;}
     setPosts((postRows||[]) as Post[]);
-    const {data:commentRows}=await supabase.from("kara_wall_comments").select("*").order("created_at",{ascending:true});
+    const {data:commentRows,error:commentError}=await supabase.from("kara_wall_comments").select("*").order("created_at",{ascending:true});
+    if(commentError){setNotice("Komentar belum bisa dimuat.");return;}
     setComments((commentRows||[]) as Comment[]);
+    setNotice("Ruang Auntie dan Kara siap 💌");
   },[]);
 
   useEffect(()=>{
@@ -41,7 +44,7 @@ export default function OurLittleMailbox() {
     setBusy(true);
     const {error}=await supabase.from("kara_wall_posts").insert({author_role:role,body:draft.trim(),image_url:imageUrl.trim()||null});
     setBusy(false);
-    if(error){setNotice("Postingan belum terkirim. Pastikan database sudah disiapkan.");return;}
+    if(error){setNotice("Postingan belum terkirim. Periksa koneksi lalu coba lagi.");return;}
     setDraft("");setImageUrl("");setNotice("Cerita berhasil dibagikan 💌");await refresh();
   }
   async function comment(postId:string){
@@ -50,18 +53,18 @@ export default function OurLittleMailbox() {
     setBusy(true);
     const {error}=await supabase.from("kara_wall_comments").insert({post_id:postId,author_role:role,body});
     setBusy(false);
-    if(error){setNotice("Komentar belum terkirim.");return;}
+    if(error){setNotice("Komentar belum terkirim. Coba lagi sebentar.");return;}
     setCommentDrafts(old=>({...old,[postId]:""}));setNotice("Komentar terkirim 💬");await refresh();
   }
 
   return <section className="panel mailbox-panel">
     <div className="kicker">A PRIVATE SPACE FOR TWO</div><h2>💌 Our Little Mailbox</h2>
     <p>Ruang kecil Auntie dan Kara untuk berbagi cerita, foto, pertanyaan, dan komentar.</p>
-    {!role ? <div className="mailbox-status">{notice}<p>Masuk sebagai Auntie atau Kara untuk melihat postingan pribadi.</p></div> : <>
+    {!role ? <div className="mailbox-status">{notice}<p>Masuk menggunakan akun yang sudah disiapkan.</p></div> : <>
       <div className="mailbox-compose">
         <h3>✍️ Bagikan cerita</h3>
-        <textarea rows={4} value={draft} onChange={e=>setDraft(e.target.value)} placeholder={role==="auntie"?"Hai Kara, hari ini Auntie mau cerita...":"Hai Auntie! Hari ini aku..."} />
-        <input value={imageUrl} onChange={e=>setImageUrl(e.target.value)} placeholder="Link foto (opsional)" />
+        <textarea rows={4} value={draft} onChange={e=>setDraft(e.target.value)} placeholder={role==="auntie"?"Hai Kara, hari ini Auntie mau cerita...":"Hai Auntie! Hari ini aku..."}/>
+        <input value={imageUrl} onChange={e=>setImageUrl(e.target.value)} placeholder="Link foto (opsional)"/>
         <button disabled={busy||!draft.trim()} onClick={publish}>{busy?"Mengirim...":"Posting cerita 💌"}</button>
       </div>
       <div className="wall-feed">
@@ -71,7 +74,7 @@ export default function OurLittleMailbox() {
           {post.image_url&&<a href={post.image_url} target="_blank" rel="noreferrer"><img className="wall-photo" src={post.image_url} alt="Foto dalam postingan"/></a>}
           <div className="wall-comments"><b>💬 Komentar ({comments.filter(c=>c.post_id===post.id).length})</b>
             {comments.filter(c=>c.post_id===post.id).map(c=><div className="wall-comment" key={c.id}><b>{c.author_role==="auntie"?"💙 Auntie":"🌷 Kara"}</b><span>{c.body}</span><small>{new Date(c.created_at).toLocaleString("id-ID")}</small></div>)}
-            <textarea rows={2} value={commentDrafts[post.id]||""} onChange={e=>setCommentDrafts(old=>({...old,[post.id]:e.target.value}))} placeholder="Tulis komentar..." />
+            <textarea rows={2} value={commentDrafts[post.id]||""} onChange={e=>setCommentDrafts(old=>({...old,[post.id]:e.target.value}))} placeholder="Tulis komentar..."/>
             <button className="secondary" disabled={busy||!commentDrafts[post.id]?.trim()} onClick={()=>void comment(post.id)}>Kirim komentar ↗</button>
           </div>
         </article>)}
