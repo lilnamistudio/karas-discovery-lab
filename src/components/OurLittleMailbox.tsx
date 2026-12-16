@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
 type Role = "auntie" | "kara";
-type Post = { id:string; author_role:Role; body:string; image_url:string|null; created_at:string };
+type Post = { id:string; author_role:Role; body:string; image_url:string|null; display_image_url?:string|null; created_at:string };
 type Comment = { id:string; post_id:string; author_role:Role; body:string; created_at:string };
 
 export default function OurLittleMailbox() {
@@ -10,24 +10,29 @@ export default function OurLittleMailbox() {
   const [posts,setPosts]=useState<Post[]>([]);
   const [comments,setComments]=useState<Comment[]>([]);
   const [draft,setDraft]=useState("");
-  const [imageUrl,setImageUrl]=useState("");
+  const [photo,setPhoto]=useState<File|null>(null);
   const [commentDrafts,setCommentDrafts]=useState<Record<string,string>>({});
   const [notice,setNotice]=useState("Masuk sebagai Auntie atau Kara untuk membuka ruang privat.");
   const [busy,setBusy]=useState(false);
 
   const refresh=useCallback(async()=>{
-    const {data:{user},error:userError}=await supabase.auth.getUser();
-    if(userError||!user){setRole(null);return;}
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user){setRole(null);return;}
     const {data:profile,error:profileError}=await supabase.from("profiles").select("role").eq("id",user.id).single();
-    if(profileError||!profile){setRole(null);setNotice("Profil akun belum ditemukan.");return;}
+    if(profileError||!profile||!["auntie","explorer"].includes(profile.role)){setRole(null);setNotice("Akun ini belum memiliki akses ke ruang privat.");return;}
     const activeRole:Role=profile.role==="auntie"?"auntie":"kara";
-    if(!["auntie","explorer"].includes(profile.role)){setRole(null);setNotice("Akun ini tidak memiliki akses ke ruang privat.");return;}
     setRole(activeRole);
     const {data:postRows,error:postError}=await supabase.from("kara_wall_posts").select("*").order("created_at",{ascending:false});
-    if(postError){setNotice("Feed belum siap. Coba muat ulang sebentar lagi.");return;}
-    setPosts((postRows||[]) as Post[]);
+    if(postError){setNotice("Feed belum siap. Periksa koneksi atau kebijakan akses database.");return;}
+    const signedPosts=await Promise.all((postRows||[]).map(async(row:any)=>{
+      if(!row.image_url)return {...row,display_image_url:null};
+      if(row.image_url.startsWith("http"))return {...row,display_image_url:row.image_url};
+      const {data}=await supabase.storage.from("kara-memories").createSignedUrl(row.image_url,3600);
+      return {...row,display_image_url:data?.signedUrl??null};
+    }));
     const {data:commentRows,error:commentError}=await supabase.from("kara_wall_comments").select("*").order("created_at",{ascending:true});
     if(commentError){setNotice("Komentar belum bisa dimuat.");return;}
+    setPosts(signedPosts as Post[]);
     setComments((commentRows||[]) as Comment[]);
     setNotice("Ruang Auntie dan Kara siap 💌");
   },[]);
@@ -35,18 +40,33 @@ export default function OurLittleMailbox() {
   useEffect(()=>{
     void refresh();
     const {data:{subscription}}=supabase.auth.onAuthStateChange(()=>{void refresh();});
-    const timer=window.setInterval(()=>{void refresh();},15000);
-    return ()=>{subscription.unsubscribe();window.clearInterval(timer);};
+    const timer=window.setInterval(()=>{void refresh();},10000);
+    const channel=supabase.channel("kara-private-wall")
+      .on("postgres_changes",{event:"*",schema:"public",table:"kara_wall_posts"},()=>{void refresh();})
+      .on("postgres_changes",{event:"*",schema:"public",table:"kara_wall_comments"},()=>{void refresh();})
+      .subscribe();
+    return ()=>{subscription.unsubscribe();window.clearInterval(timer);void supabase.removeChannel(channel);};
   },[refresh]);
 
   async function publish(){
     if(!role||!draft.trim())return;
     setBusy(true);
-    const {error}=await supabase.from("kara_wall_posts").insert({author_role:role,body:draft.trim(),image_url:imageUrl.trim()||null});
+    let imagePath:string|null=null;
+    if(photo){
+      const {data:{user}}=await supabase.auth.getUser();
+      if(!user){setBusy(false);setNotice("Sesi login berakhir. Silakan masuk lagi.");return;}
+      const safeExt=photo.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+      const path=`${user.id}/${Date.now()}.${safeExt}`;
+      const {error:uploadError}=await supabase.storage.from("kara-memories").upload(path,photo,{upsert:false,contentType:photo.type});
+      if(uploadError){setBusy(false);setNotice("Foto belum berhasil diunggah. Coba foto yang lebih kecil.");return;}
+      imagePath=path;
+    }
+    const {error}=await supabase.from("kara_wall_posts").insert({author_role:role,body:draft.trim(),image_url:imagePath});
     setBusy(false);
-    if(error){setNotice("Postingan belum terkirim. Periksa koneksi lalu coba lagi.");return;}
-    setDraft("");setImageUrl("");setNotice("Cerita berhasil dibagikan 💌");await refresh();
+    if(error){if(imagePath)await supabase.storage.from("kara-memories").remove([imagePath]);setNotice("Postingan belum terkirim. Periksa koneksi lalu coba lagi.");return;}
+    setDraft("");setPhoto(null);setNotice("Cerita berhasil dibagikan 💌");await refresh();
   }
+
   async function comment(postId:string){
     const body=commentDrafts[postId]?.trim();
     if(!role||!body)return;
@@ -59,26 +79,28 @@ export default function OurLittleMailbox() {
 
   return <section className="panel mailbox-panel">
     <div className="kicker">A PRIVATE SPACE FOR TWO</div><h2>💌 Our Little Mailbox</h2>
-    <p>Ruang kecil Auntie dan Kara untuk berbagi cerita, foto, pertanyaan, dan komentar.</p>
+    <p>Ruang kecil Auntie dan Kara untuk berbagi surat, permintaan, foto, dan balasan.</p>
     {!role ? <div className="mailbox-status">{notice}<p>Masuk menggunakan akun yang sudah disiapkan.</p></div> : <>
       <div className="mailbox-compose">
-        <h3>✍️ Bagikan cerita</h3>
-        <textarea rows={4} value={draft} onChange={e=>setDraft(e.target.value)} placeholder={role==="auntie"?"Hai Kara, hari ini Auntie mau cerita...":"Hai Auntie! Hari ini aku..."}/>
-        <input value={imageUrl} onChange={e=>setImageUrl(e.target.value)} placeholder="Link foto (opsional)"/>
-        <button disabled={busy||!draft.trim()} onClick={publish}>{busy?"Mengirim...":"Posting cerita 💌"}</button>
+        <h3>✍️ Tulis surat atau permintaan</h3>
+        <textarea rows={4} value={draft} onChange={e=>setDraft(e.target.value)} placeholder={role==="auntie"?"Hai Kara, hari ini Auntie mau cerita...":"Hai Auntie! Aku ingin meminta sesuatu..."}/>
+        <label className="upload-button">📷 Lampirkan foto<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e=>setPhoto(e.target.files?.[0]||null)}/></label>
+        {photo&&<small>{photo.name} · {(photo.size/1024/1024).toFixed(1)} MB</small>}
+        <button disabled={busy||!draft.trim()||!!photo&&photo.size>10*1024*1024} onClick={()=>void publish()}>{busy?"Mengirim...":"Kirim surat 💌"}</button>
+        {photo&&photo.size>10*1024*1024&&<small>Ukuran foto maksimal 10 MB.</small>}
       </div>
       <div className="wall-feed">
         {posts.map(post=><article className="entry wall-post" key={post.id}>
           <div className="wall-post-author"><b>{post.author_role==="auntie"?"💙 Auntie":"🌷 Kara"}</b><small>{new Date(post.created_at).toLocaleString("id-ID")}</small></div>
           <p>{post.body}</p>
-          {post.image_url&&<a href={post.image_url} target="_blank" rel="noreferrer"><img className="wall-photo" src={post.image_url} alt="Foto dalam postingan"/></a>}
-          <div className="wall-comments"><b>💬 Komentar ({comments.filter(c=>c.post_id===post.id).length})</b>
+          {post.display_image_url&&<a href={post.display_image_url} target="_blank" rel="noreferrer"><img className="wall-photo" src={post.display_image_url} alt="Foto dalam surat"/></a>}
+          <div className="wall-comments"><b>💬 Balasan ({comments.filter(c=>c.post_id===post.id).length})</b>
             {comments.filter(c=>c.post_id===post.id).map(c=><div className="wall-comment" key={c.id}><b>{c.author_role==="auntie"?"💙 Auntie":"🌷 Kara"}</b><span>{c.body}</span><small>{new Date(c.created_at).toLocaleString("id-ID")}</small></div>)}
-            <textarea rows={2} value={commentDrafts[post.id]||""} onChange={e=>setCommentDrafts(old=>({...old,[post.id]:e.target.value}))} placeholder="Tulis komentar..."/>
-            <button className="secondary" disabled={busy||!commentDrafts[post.id]?.trim()} onClick={()=>void comment(post.id)}>Kirim komentar ↗</button>
+            <textarea rows={2} value={commentDrafts[post.id]||""} onChange={e=>setCommentDrafts(old=>({...old,[post.id]:e.target.value}))} placeholder="Tulis balasan..."/>
+            <button className="secondary" disabled={busy||!commentDrafts[post.id]?.trim()} onClick={()=>void comment(post.id)}>Kirim balasan ↗</button>
           </div>
         </article>)}
-        {posts.length===0&&<p className="muted">Belum ada cerita. Jadilah yang pertama membagikan sesuatu! 🌱</p>}
+        {posts.length===0&&<p className="muted">Belum ada surat. Kamu bisa mulai menulis di sini! 🌱</p>}
       </div>
       <button className="secondary" onClick={()=>void refresh()}>Muat ulang ↻</button>
       <small>{notice}</small>
