@@ -613,3 +613,70 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .bottom-nav-editorial button>b{font-size:8px}
  .bottom-nav-editorial button>small{font-size:6px}
 }
+
+/* Stage 12 — Home dashboard finishing pass */
+.home-editorial{max-width:100%;overflow:hidden}
+.home-welcome{isolation:isolate}
+.home-welcome .welcome-note{z-index:2}
+.dashboard-overview{position:relative;overflow:hidden}
+.dashboard-overview:after{content:"✦";position:absolute;right:17px;top:12px;color:#E5D6A9;font-size:18px;pointer-events:none}
+.overview-stat{transition:transform .18s,border-color .18s}
+.overview-stat:hover{transform:translateY(-2px);border-color:#D8E2D7}
+.home-world-grid .editorial-world{display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:7px;border:1px solid rgba(88,110,130,.11);border-radius:19px;box-shadow:0 4px 14px rgba(53,72,60,.035);transition:transform .18s,box-shadow .18s}
+.home-world-grid .editorial-world:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(53,72,60,.08)}
+.home-world-grid .editorial-world>span{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:rgba(255,255,255,.62)}
+.home-world-grid .editorial-world b{color:#3F5365}
+.home-world-grid .editorial-world small{color:#718092;line-height:1.55}
+.home-feature-grid .feature-card{display:flex;align-items:flex-start;flex-direction:column;gap:8px;border-radius:18px;box-shadow:0 4px 14px rgba(53,72,60,.035);transition:transform .18s,box-shadow .18s}
+.home-feature-grid .feature-card:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(53,72,60,.075)}
+.home-feature-grid .feature-card>b{color:#485B65}
+.home-feature-grid .feature-card>small{color:#78858B;line-height:1.55}
+.home-grand-quest{overflow:hidden}
+.home-grand-quest .quest-art{font-size:48px}
+.home-weekly{border-radius:20px!important;border:1px solid #EADFE3!important;background:#FBF1F2!important}
+.home-weekly h2{color:#775B66}
+.home-weekly p{line-height:1.75}
+.home-editorial button:focus-visible{outline:3px solid #A9C8E2;outline-offset:3px}
+@media(max-width:700px){
+ .dashboard-overview{padding:16px 14px;border-radius:18px}
+ .overview-heading{align-items:flex-start}
+ .overview-heading h2{font-size:18px}
+ .overview-sticker{font-size:7px;padding:6px 8px}
+ .overview-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .overview-stat{padding:10px 9px;gap:8px}
+ .overview-stat>span{font-size:20px}
+ .overview-stat b{font-size:15px}
+ .overview-stat small{font-size:8px}
+ .home-section-title{align-items:flex-start;margin-top:23px}
+ .home-section-title h2{font-size:21px}
+ .home-section-title p{max-width:250px;font-size:10px}
+ .home-world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .home-world-grid .editorial-world{min-height:160px;padding:13px 11px}
+ .home-world-grid .editorial-world>span{width:45px;height:45px;font-size:29px}
+ .home-world-grid .editorial-world b{font-size:12px}
+ .home-world-grid .editorial-world small{font-size:9px}
+ .home-world-grid .editorial-world em{font-size:8px}
+ .home-curiosity{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:14px;border-radius:18px}
+ .curiosity-art{min-height:90px}
+ .curiosity-art span{font-size:39px}
+ .curiosity-copy h2{font-size:17px}
+ .curiosity-copy p{font-size:10px;line-height:1.65}
+ .curiosity-copy .secondary{font-size:9px;padding:8px 9px}
+ .home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .home-feature-grid .feature-card{min-height:138px;padding:13px;border-radius:15px;font-size:19px}
+ .home-feature-grid .feature-card>b{font-size:11px}
+ .home-feature-grid .feature-card>small{font-size:9px}
+ .home-feature-grid .feature-card em{font-size:8px}
+ .home-grand-quest{grid-template-columns:64px minmax(0,1fr);gap:11px;padding:14px;border-radius:18px}
+ .quest-art{min-height:70px;font-size:35px}
+ .quest-copy h2{font-size:17px}
+ .quest-copy p{font-size:9px}
+ .home-weekly{padding:16px!important}
+}
+@media(max-width:360px){
+ .home-welcome{grid-template-columns:minmax(0,1fr) 88px;padding-inline:14px}
+ .welcome-copy h1{font-size:25px}
+ .art-planet{font-size:52px}
+ .art-astronaut{font-size:49px}
+ .home-feature-grid .feature-card{min-height:145px}
+}
