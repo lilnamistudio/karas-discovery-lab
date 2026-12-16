@@ -164,10 +164,10 @@ function App() {
   useEffect(() => { localStorage.setItem(storageKey("kara-auntie-letters"), JSON.stringify(auntieLetters)); }, [auntieLetters]);
   useEffect(() => { localStorage.setItem(storageKey("kara-grand-treasure-claimed"), JSON.stringify(grandTreasureClaimed)); }, [grandTreasureClaimed]);
   useEffect(() => {
-    void saveKaraCloudState({ xp, coins, done, decor, entries, roomPlacements }).catch(error => {
+    void saveKaraCloudState({ xp, coins, done, decor, entries, roomPlacements, auntieLetters, grandTreasureClaimed, soundEnabled }).catch(error => {
       console.error("Kara cloud sync failed:", error);
     });
-  }, [xp, coins, done, decor, entries, roomPlacements]);
+  }, [xp, coins, done, decor, entries, roomPlacements, auntieLetters, grandTreasureClaimed, soundEnabled]);
   const level = 1 + Math.floor(xp / 200);
   const completedMissions = done.filter(key => /^[0-5]-[0-2]$/.test(key)).length;
   const currentMood = moods[selectedMood];
