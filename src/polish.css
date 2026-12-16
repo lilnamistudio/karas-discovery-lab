@@ -453,3 +453,54 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .memories-photo-card>button{font-size:8px!important;padding:6px 8px!important}
 }
 @media(max-width:380px){.memories-photo-grid{grid-template-columns:1fr}}
+
+/* Stage 08 — My Little Room */
+.room-heading{padding:clamp(20px,4vw,34px)!important;border:1px solid #E6E2D6;border-radius:25px;background:#F7F3E9;margin-bottom:16px!important}
+.room-heading h1{color:#35483C;letter-spacing:-1px}
+.room-heading p{color:#718074}
+.room-editorial-scene{position:relative;overflow:hidden;max-width:900px;margin:0 auto 18px;border:1px solid #D9E3DD;border-radius:25px;background:#F4F0E4;box-shadow:0 12px 28px rgba(53,72,60,.08)}
+.room-editorial-scene .room-banner{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:#E8EFE6;color:#536B55;font-size:11px;letter-spacing:1.4px}
+.room-editorial-scene .room-wall{position:relative;min-height:310px;padding:28px 20px 20px;background:#F5EBD8}
+.room-editorial-scene .room-window{position:absolute;top:24px;right:26px;display:flex;width:76px;height:84px;flex-direction:column;align-items:center;justify-content:center;border:5px solid #FFFDF5;border-radius:40px 40px 12px 12px;background:#DCEAF0;color:#6F91A1;font-size:26px;box-shadow:0 3px 0 #D7D0BE}
+.room-editorial-scene .room-window small{font-size:7px;letter-spacing:1px}
+.room-editorial-scene .room-wall-slots{position:relative;z-index:1;display:flex;max-width:70%;gap:12px;align-items:flex-start}
+.room-editorial-scene .room-slot{display:flex;min-width:65px;min-height:70px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;border:1px dashed #B6C5B2;border-radius:15px;background:rgba(255,254,248,.88);color:#536B55;font-size:27px;transition:transform .16s,border-color .16s,background .16s}
+.room-editorial-scene .room-slot:hover{transform:translateY(-3px);border-color:#829D80;background:#FFFDF5}
+.room-editorial-scene .room-slot small{font-size:8px;font-weight:800;color:#758274}
+.room-editorial-scene .room-furniture{position:absolute;left:18%;right:15%;bottom:17px;display:flex;align-items:end;justify-content:space-between}
+.room-editorial-scene .room-furniture .room-slot{min-width:78px;min-height:86px;border-style:solid;background:#E8DCC5}
+.room-editorial-scene .room-furniture .desk-slot{min-width:110px;min-height:67px;background:#D9E4D7}
+.room-editorial-scene .floor-slot{position:absolute;right:22px;bottom:17px;min-width:76px;min-height:62px;background:#F9E8E7}
+.room-editorial-scene .room-floor{height:38px;border-top:7px solid #E3D4BA;background:#D7C5A8}
+.room-inventory-panel,.room-shop-panel{margin-top:16px;padding:clamp(17px,3vw,25px)!important;border:1px solid #E7E8E0!important;border-radius:22px!important;background:#FFFEFA!important}
+.room-inventory-panel> b,.room-shop-panel .row b{color:#405644;font-size:14px}
+.room-inventory-panel .muted,.room-shop-panel .muted{color:#849084;font-size:10px;line-height:1.7}
+.room-inventory-panel .room-inventory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.room-inventory-panel .room-item{display:flex;min-height:95px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 7px;border:1px solid #E7E8E0;border-radius:15px;background:#F8F8F2;color:#536B55;font-size:25px}
+.room-inventory-panel .room-item.selected{border:2px solid #8FA38B;background:#EDF3E9;box-shadow:0 5px 13px rgba(80,111,79,.09)}
+.room-inventory-panel .room-item small{font-size:9px;line-height:1.35;text-align:center}
+.room-inventory-panel .room-hint{padding:10px 12px;border-radius:12px;background:#F6F0D9;color:#7C7048;font-size:10px}
+.room-shop-panel .room-shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}
+.room-shop-panel .shop-item{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;padding:13px 9px;border:1px solid #E8E8DF;border-radius:16px;background:#FAFAF5;text-align:center}
+.room-shop-panel .shop-item>span{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#F1EBD9;font-size:30px}
+.room-shop-panel .shop-item>b{min-height:27px;color:#536454;font-size:10px;line-height:1.35}
+.room-shop-panel .shop-item>small{color:#8A8D77;font-size:9px}
+.room-shop-panel .shop-item>button{width:100%;padding:8px 9px!important;border-radius:99px!important;font-size:9px!important}
+.room-shop-panel .shop-item>button:disabled{opacity:.55}
+@media(max-width:700px){
+ .room-heading{padding:19px!important;border-radius:20px}
+ .room-editorial-scene{border-radius:19px}
+ .room-editorial-scene .room-wall{min-height:265px;padding:17px 12px}
+ .room-editorial-scene .room-window{right:13px;top:14px;width:59px;height:68px;font-size:21px}
+ .room-editorial-scene .room-wall-slots{max-width:68%;gap:6px}
+ .room-editorial-scene .room-slot{min-width:53px;min-height:59px;padding:5px;font-size:22px}
+ .room-editorial-scene .room-slot small{font-size:7px}
+ .room-editorial-scene .room-furniture{left:10%;right:13%;bottom:13px}
+ .room-editorial-scene .room-furniture .room-slot{min-width:61px;min-height:68px}
+ .room-editorial-scene .room-furniture .desk-slot{min-width:83px;min-height:56px}
+ .room-editorial-scene .floor-slot{right:10px;bottom:12px;min-width:59px;min-height:52px}
+ .room-inventory-panel,.room-shop-panel{padding:14px!important;border-radius:19px!important}
+ .room-inventory-panel .room-inventory,.room-shop-panel .room-shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .room-inventory-panel .room-item{min-height:82px}
+ .room-shop-panel .shop-item{padding:10px 7px}
+}
