@@ -817,3 +817,27 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .auntie-studio-panel-final,.auntie-open-when-final{padding:15px!important;border-radius:18px!important}
  .auntie-studio-panel-final h3,.auntie-open-when-final h3{font-size:17px}
 }
+
+/* Stage 16 — Responsive and accessibility audit */
+:where(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid #9DB9D0;outline-offset:3px}
+:where(button,input,textarea,select){font-family:inherit}
+button:disabled{cursor:not-allowed}
+img{max-width:100%}
+.modal-editorial[role="dialog"]{overscroll-behavior:contain}
+.modal-card-editorial{overscroll-behavior:contain;scrollbar-gutter:stable}
+@media(hover:none){.editorial-world:hover,.home-feature-grid .feature-card:hover,.overview-stat:hover,.explore-world-card-final:hover{transform:none}}
+@media(max-width:380px){
+ .topbar-editorial .tag{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .topbar-editorial .stats>span{font-size:7px;padding:4px 5px}
+ .topbar-editorial .sound-toggle{font-size:7px!important;padding:4px 5px!important}
+ .bottom-nav-editorial button>small{display:none}
+ .bottom-nav-editorial button{min-height:48px}
+ .main-editorial{padding-inline:9px}
+ .modal-card-editorial{width:100%;padding:19px 14px!important}
+}
+@media(min-width:701px){
+ .main-editorial{padding-inline:clamp(18px,3vw,36px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
