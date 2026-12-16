@@ -772,3 +772,48 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .grand-rewards p{font-size:9px;min-height:43px}
  .toast-editorial{bottom:calc(88px + env(safe-area-inset-bottom));font-size:11px}
 }
+
+/* Stage 15 — Auntie & Kara personal experience */
+.auntie-heading-final{padding:clamp(20px,4vw,32px)!important;border:1px solid #EADDE1;border-radius:24px;background:#FBF1F2}
+.auntie-heading-final h1{color:#745766;letter-spacing:-.8px}
+.auntie-heading-final p{color:#8C7880;line-height:1.75}
+.auntie-mailbox-wrap-final{margin:18px 0 22px;padding:14px;border:1px solid #E9E3D9;border-radius:21px;background:#F8F6EF}
+.auntie-feature-letter-final{position:relative;overflow:hidden;padding:clamp(20px,4vw,32px)!important;border:1px solid #E8D9DF!important;border-radius:22px!important;background:#FFFAFA!important;box-shadow:0 7px 22px rgba(104,72,86,.055)}
+.auntie-feature-letter-final:before{content:"A LETTER WRITTEN WITH LOVE";display:block;margin-bottom:13px;color:#B28D9A;font-size:8px;font-weight:950;letter-spacing:2px}
+.auntie-feature-letter-final:after{content:"♡";position:absolute;right:17px;top:10px;color:#E9D8DE;font-size:48px;pointer-events:none}
+.auntie-feature-letter-final>.big-emoji{font-size:37px}
+.auntie-feature-letter-final h2{max-width:650px;color:#735765;font-family:Georgia,serif;font-size:clamp(21px,3vw,28px);line-height:1.25}
+.auntie-feature-letter-final p{color:#80727A;font-size:12px;line-height:1.9}
+.auntie-gift-grid-final{gap:12px;margin:18px 0}
+.auntie-gift-grid-final .feature-card{display:flex;min-height:140px;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border:1px solid #E8E0E1;border-radius:18px;text-align:left;box-shadow:0 4px 13px rgba(104,72,86,.035)}
+.auntie-gift-grid-final .feature-card.yellow{background:#FFF7E5;border-color:#EEE3C8}
+.auntie-gift-grid-final .feature-card.pink{background:#FBF0F2;border-color:#EEDDE2}
+.auntie-gift-grid-final .feature-card>b{color:#705965}
+.auntie-gift-grid-final .feature-card>small{color:#95838A;line-height:1.6}
+.auntie-studio-panel-final{padding:clamp(17px,3vw,25px)!important;border:1px solid #E7E2D9!important;border-radius:21px!important;background:#FFFEFA!important}
+.auntie-studio-panel-final h3{color:#5C6D5C;font-family:Georgia,serif;font-size:19px}
+.auntie-studio-panel-final input,.auntie-studio-panel-final textarea{width:100%;margin:7px 0;padding:12px 13px;border:1px solid #E5E7DE;border-radius:12px;background:#FCFCF8;color:#4F6154;font:inherit;font-size:12px;outline:none}
+.auntie-studio-panel-final input:focus,.auntie-studio-panel-final textarea:focus{border-color:#A9BEA5;box-shadow:0 0 0 3px rgba(145,168,138,.14)}
+.auntie-studio-panel-final textarea{resize:vertical;line-height:1.7}
+.auntie-studio-panel-final>.entry{margin-top:11px;padding:14px;border:1px solid #E8E8DF;border-radius:14px;background:#F9FAF5}
+.auntie-studio-panel-final>.entry>b{color:#536B55}
+.auntie-studio-panel-final>.entry>small{display:block;margin-top:4px;color:#98A095;font-size:9px}
+.auntie-studio-panel-final>.entry>p{color:#748176;font-size:11px;line-height:1.7;white-space:pre-wrap}
+.auntie-open-when-final{padding:clamp(17px,3vw,25px)!important;border:1px solid #E8DDE1!important;border-radius:21px!important;background:#FBF4F5!important}
+.auntie-open-when-final h3{color:#755B67;font-family:Georgia,serif;font-size:20px}
+.auntie-open-when-final details{margin:8px 0;padding:12px 14px;border:1px solid #EADFE2;border-radius:13px;background:#FFFEFA}
+.auntie-open-when-final summary{color:#765F69;font-size:11px;font-weight:900;cursor:pointer}
+.auntie-open-when-final details p{margin:10px 0 0;color:#887982;font-size:11px;line-height:1.75}
+.auntie-heading-final button:focus-visible,.auntie-studio-panel-final button:focus-visible,.auntie-gift-grid-final button:focus-visible{outline:3px solid #D9AAB9;outline-offset:3px}
+@media(max-width:700px){
+ .auntie-heading-final{padding:18px!important;border-radius:19px}
+ .auntie-mailbox-wrap-final{padding:8px;border-radius:17px}
+ .auntie-feature-letter-final{padding:18px!important;border-radius:18px!important}
+ .auntie-feature-letter-final p{font-size:11px;line-height:1.85}
+ .auntie-gift-grid-final{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .auntie-gift-grid-final .feature-card{min-height:135px;padding:13px;border-radius:15px;font-size:20px}
+ .auntie-gift-grid-final .feature-card>b{font-size:11px}
+ .auntie-gift-grid-final .feature-card>small{font-size:9px}
+ .auntie-studio-panel-final,.auntie-open-when-final{padding:15px!important;border-radius:18px!important}
+ .auntie-studio-panel-final h3,.auntie-open-when-final h3{font-size:17px}
+}
