@@ -409,3 +409,47 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .passport-badge-grid article>span{grid-row:span 2;font-size:26px}
  .passport-badge-grid article small{max-width:none}
 }
+
+/* Stage 07 — Our Little Memories scrapbook */
+.memories-heading{position:relative;overflow:hidden;padding:clamp(21px,4vw,35px)!important;border:1px solid #E6E4D9;border-radius:25px;background:#F7F3E9;margin-bottom:17px!important}
+.memories-heading:after{content:"✿";position:absolute;right:clamp(20px,5vw,48px);top:8px;color:#E5C8A7;font-size:clamp(60px,9vw,105px);transform:rotate(13deg)}
+.memories-heading h1{position:relative;z-index:1;color:#35483C;letter-spacing:-1px}
+.memories-heading p{position:relative;z-index:1;color:#718074}
+.memories-add-panel{padding:clamp(18px,3.5vw,28px)!important;border:1px solid #DFE7E2!important;border-radius:23px!important;background:#EFF4F0!important}
+.memories-form-heading{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+.memories-form-heading>span{display:grid;place-items:center;width:49px;height:49px;border-radius:16px;background:#FFFDF3;color:#A88F54;font-size:28px}
+.memories-form-heading .kicker{color:#829184}
+.memories-form-heading h2{margin:4px 0;color:#35483C;font-size:clamp(18px,3vw,23px)}
+.memories-form-heading p{margin:0;color:#7D8A7E;font-size:11px}
+.memories-add-panel .upload-button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:11px 17px;border:1px solid #C9D8CB;border-radius:999px;background:#FFFDF8;color:#536B55;font-size:11px;font-weight:900;cursor:pointer}
+.memories-add-panel>input:not([type=file]){width:100%;margin-top:10px;border:1px solid #DCE5DC;border-radius:13px;background:#FFFEFA;padding:12px 14px;color:#35483C;font:inherit;font-size:12px}
+.memories-add-panel>label.muted{display:block;margin-top:12px;color:#758477;font-size:10px}
+.memories-add-panel .private-note{margin-top:13px;padding:10px 12px;border-radius:12px;background:#E4ECE5;color:#6C7B6D;font-size:9px;line-height:1.6}
+.memories-gallery-section{margin-top:21px}
+.memories-gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;padding:0 2px}
+.memories-gallery-heading h2{margin:4px 0;color:#35483C;font-size:clamp(19px,3vw,24px)}
+.memories-gallery-heading p{margin:0;color:#89948A;font-size:10px}
+.memories-gallery-heading>span{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#F5EBD8;font-size:24px}
+.memories-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.memories-photo-card{overflow:hidden;display:flex;flex-direction:column;padding:9px!important;border:1px solid #E7E7DF!important;border-radius:19px!important;background:#FFFEFA!important;box-shadow:0 5px 17px rgba(53,72,60,.045)}
+.memories-photo-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:13px;background:#F0F0E9}
+.memory-caption{display:flex;flex:1;flex-direction:column;gap:6px;padding:11px 5px 9px}
+.memory-caption b{color:#455749;font-family:Georgia,serif;font-size:14px;line-height:1.35}
+.memory-caption small{color:#9A9B8B;font-size:9px}
+.memories-photo-card>button{align-self:flex-start;margin:0 4px 4px!important;padding:7px 10px!important;border-radius:999px!important;font-size:9px!important}
+.memories-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:205px;padding:25px;border:1px dashed #D7DED5;border-radius:21px;background:#FAFAF5;text-align:center}
+.memories-empty>span{display:grid;place-items:center;width:59px;height:59px;border-radius:19px;background:#F1EBD9;font-size:29px}
+.memories-empty h3{margin:13px 0 5px;color:#536B55;font-family:Georgia,serif;font-size:18px}
+.memories-empty p{max-width:390px;margin:0;color:#849084;font-size:11px;line-height:1.7}
+@media(max-width:700px){
+ .memories-heading{padding:19px!important;border-radius:20px}
+ .memories-heading:after{right:10px;top:4px;font-size:58px}
+ .memories-add-panel{padding:15px!important;border-radius:19px!important}
+ .memories-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .memories-photo-card{padding:7px!important;border-radius:15px!important}
+ .memories-photo-card img{border-radius:10px}
+ .memory-caption{padding:9px 3px 7px}
+ .memory-caption b{font-size:12px}
+ .memories-photo-card>button{font-size:8px!important;padding:6px 8px!important}
+}
+@media(max-width:380px){.memories-photo-grid{grid-template-columns:1fr}}
