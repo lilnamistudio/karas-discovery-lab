@@ -546,3 +546,39 @@ main>h2{font-size:21px;letter-spacing:-.4px;color:var(--navy);margin:27px 0 13px
  .auntie-gift-grid .feature-card{min-height:110px}
  .auntie-studio-panel,.auntie-open-when{padding:15px!important;border-radius:19px!important}
 }
+
+/* Stage 10 — Tidy Up Mission */
+.tidy-heading{padding:clamp(20px,4vw,34px)!important;border:1px solid #E8E2D6;border-radius:25px;background:#F7F3E9;margin-bottom:17px!important}
+.tidy-heading h1{color:#35483C;letter-spacing:-1px}
+.tidy-heading p{color:#718074}
+.tidy-game-editorial{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,30px)!important;border:1px solid #E4E8DF!important;border-radius:24px!important;background:#FFFEFA!important;box-shadow:0 8px 24px rgba(53,72,60,.055)}
+.tidy-game-editorial>.row{align-items:center;color:#637663;font-size:11px}
+.tidy-game-editorial>.progress{height:9px;margin:10px 0 19px;border-radius:99px;background:#ECEFE8;overflow:hidden}
+.tidy-game-editorial>.progress span{display:block;height:100%;border-radius:99px;background:#91A88A;transition:width .25s}
+.tidy-feature-item{display:flex;min-height:195px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border:1px solid #EAE5D8;border-radius:21px;background:#F8F3E7;text-align:center}
+.tidy-feature-item>span{display:grid;place-items:center;width:86px;height:86px;border:1px solid #EAE2D3;border-radius:25px;background:#FFFEFA;font-size:49px;box-shadow:0 5px 13px rgba(83,91,68,.055)}
+.tidy-feature-item h2{margin:5px 0 0;color:#485B4B;font-family:Georgia,serif;font-size:22px}
+.tidy-feature-item p{margin:0;color:#899184;font-size:11px}
+.tidy-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.tidy-choice-grid .tidy-bin{display:flex;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:13px 8px;border:1px solid #DDE7DD;border-radius:17px;background:#EFF4EE;color:#536B55;transition:transform .16s,border-color .16s,background .16s}
+.tidy-choice-grid .tidy-bin:hover{transform:translateY(-3px);border-color:#91A88A;background:#E7F0E5}
+.tidy-choice-grid .tidy-bin>span{font-size:33px}
+.tidy-choice-grid .tidy-bin>b{font-size:10px}
+.tidy-game-editorial .tidy-feedback{min-height:22px;margin:10px 0;padding:10px 12px;border-radius:12px;background:#F7F1DC;color:#796D48;font-size:11px;line-height:1.5}
+.tidy-finish-editorial{display:flex;flex-direction:column;align-items:center;padding:24px 16px;border:1px solid #E4E6D8;border-radius:21px;background:#F3F5E9;text-align:center}
+.tidy-finish-editorial .big-emoji{font-size:55px}
+.tidy-finish-editorial h2{color:#526B52;font-family:Georgia,serif}
+.tidy-finish-editorial p{color:#778372;font-size:11px;line-height:1.7}
+.tidy-finish-editorial button{border-radius:99px!important;padding:11px 18px!important}
+.tidy-game-editorial>button.secondary{margin-top:13px;border-radius:99px!important}
+@media(max-width:700px){
+ .tidy-heading{padding:19px!important;border-radius:20px}
+ .tidy-game-editorial{padding:15px!important;border-radius:20px!important}
+ .tidy-feature-item{min-height:165px;padding:16px}
+ .tidy-feature-item>span{width:73px;height:73px;font-size:42px}
+ .tidy-feature-item h2{font-size:19px}
+ .tidy-choice-grid{gap:7px}
+ .tidy-choice-grid .tidy-bin{min-height:95px;padding:10px 5px;border-radius:14px}
+ .tidy-choice-grid .tidy-bin>span{font-size:29px}
+ .tidy-choice-grid .tidy-bin>b{font-size:9px}
+}
