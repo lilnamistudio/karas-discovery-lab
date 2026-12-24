@@ -841,3 +841,41 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Week 2 — Football Career Simulator */
+.career-page{padding:16px 0 36px;display:grid;gap:16px}
+.career-hero{position:relative;overflow:hidden;padding:28px;border-radius:25px;background:#E8F1F8;border:1px solid #D5E3EF}
+.career-kicker,.career-section-kicker{font-size:9px;font-weight:1000;letter-spacing:1.7px;color:#6488AA}
+.career-hero-art{display:flex;gap:13px;align-items:center;margin:12px 0 3px;font-size:35px}
+.career-hero h1{font-size:clamp(30px,5vw,43px);line-height:1.05;letter-spacing:-1.2px;color:#243B53;margin:8px 0}
+.career-hero>p{max-width:600px;color:#64778B;font-size:13px;line-height:1.7}
+.career-player-chip{display:inline-flex;align-items:center;gap:11px;margin-top:12px;padding:9px 13px;background:#fff;border:1px solid #DDE6ED;border-radius:14px}
+.career-player-chip>span{font-size:22px}.career-player-chip b,.career-player-chip small{display:block}.career-player-chip b{color:#243B53}.career-player-chip small{font-size:10px;color:#718093}.career-chip-star{margin-left:12px}
+.career-card{padding:20px;background:#fff;border:1px solid #E8E2D7;border-radius:20px;box-shadow:0 8px 24px rgba(43,61,80,.06)}
+.career-card h2{font-size:21px;color:#243B53;margin:6px 0 14px}
+.career-create label{display:grid;gap:7px;margin:14px 0;font-size:12px;font-weight:800;color:#53677B}
+.career-create input{padding:12px;border:1px solid #DDE4EA;border-radius:12px;font:inherit;color:#26384A}
+.career-create h3{font-size:14px;color:#243B53;margin:18px 0 10px}
+.career-position-grid,.career-drill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.career-position,.career-drill{display:grid;gap:6px;justify-items:start;text-align:left;padding:13px;background:#F8FAFC;color:#26384A;border:1px solid #E1E7ED;box-shadow:none}
+.career-position span,.career-drill>span{font-size:25px}.career-position b,.career-drill b{font-size:12px;color:#243B53}.career-position.selected,.career-drill.selected{border:2px solid #5B91C9;background:#EAF3FC;box-shadow:none}
+.career-primary{margin-top:14px;padding:12px 16px;border:0;border-radius:12px;background:#315E86;color:#fff;font-weight:900;box-shadow:none}
+.career-primary:disabled{opacity:.45;cursor:not-allowed}
+.career-secondary{padding:9px 12px;background:#F0F5FA;color:#31516E;border:1px solid #DCE5ED;box-shadow:none;font-size:11px;font-weight:800}
+.career-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.career-stats>div{display:grid;justify-items:center;gap:3px;padding:12px 7px;border:1px solid #E8E2D7;border-radius:15px;background:#fff}
+.career-stats span{font-size:21px}.career-stats b{font-size:17px;color:#243B53}.career-stats small{font-size:9px;color:#718093}
+.career-stage-list{display:grid;gap:8px;margin-top:13px}
+.career-stage{display:flex;align-items:center;gap:11px;width:100%;padding:11px;text-align:left;background:#F8FAFC;color:#26384A;border:1px solid #E7EBEF;box-shadow:none}
+.career-stage.active{background:#FFF4D8;border-color:#EEDBAA}.career-stage.locked{opacity:.58}
+.career-stage-icon{font-size:25px}.career-stage-copy{flex:1;display:grid;gap:3px}.career-stage-copy b{font-size:12px;color:#243B53}.career-stage-copy small{font-size:10px;line-height:1.45;color:#718093}.career-stage-mark{font-size:16px;font-weight:900}
+.career-current-top{display:flex;gap:13px;align-items:center}.career-current-top>span{font-size:40px}.career-current-top h2{margin:3px 0}.career-current-top p{margin:0;color:#718093;font-size:11px;line-height:1.5}
+.career-progress-label{display:flex;justify-content:space-between;gap:10px;margin:18px 0 7px;font-size:10px;color:#53677B}.career-progress{height:9px;border-radius:99px;background:#E8EDF2;overflow:hidden}.career-progress i{display:block;height:100%;background:#6F9CC8;border-radius:99px}.career-goal,.career-muted{font-size:11px;color:#718093;line-height:1.6}
+.career-lesson{margin-top:12px;padding:13px;border-radius:13px;background:#EAF3FC;color:#53677B;font-size:12px;line-height:1.7}.career-lesson p{margin-bottom:0}
+.career-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.career-skill{display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:6px;padding:11px;border-radius:13px;background:#F8FAFC}.career-skill>span{font-size:19px}.career-skill b{font-size:11px;color:#243B53}.career-skill>div{grid-column:1/-1;height:7px;border-radius:9px;background:#E5EBF0;overflow:hidden}.career-skill>div i{display:block;height:100%;background:#6F9CC8}.career-skill small{grid-column:1/-1;color:#718093;font-size:9px}
+.career-drill small{font-size:10px;line-height:1.5;color:#718093}.career-drill em{font-style:normal;font-size:9px;color:#5B84AC;font-weight:900}
+.career-challenge{margin-top:14px;padding:15px;border-radius:16px;background:#FFF9EE;border:1px solid #F0E7D8}.career-challenge-head{display:flex;align-items:center;gap:10px}.career-challenge-head>span{font-size:26px}.career-challenge-head b,.career-challenge-head small{display:block}.career-challenge-head b{font-size:12px;color:#243B53}.career-challenge-head small{font-size:10px;color:#718093}.career-challenge h3{font-size:14px;line-height:1.55;color:#243B53;margin:15px 0 10px}
+.career-answer-list{display:grid;gap:7px}.career-answer-list button{padding:11px;text-align:left;background:#fff;color:#34495E;border:1px solid #DDE5EC;box-shadow:none;font-size:11px}.career-answer-list button.selected{border:2px solid #5B91C9;background:#EAF3FC}
+.career-feedback{font-size:11px;line-height:1.6;color:#416B55}.career-feedback small{color:#718093}.career-energy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;font-size:11px;color:#53677B}.career-finish{margin-top:14px;padding:16px;border-radius:15px;background:#FFF4D8;text-align:center;color:#6B582E}.career-finish>h3{margin:4px}.career-disclaimer{font-size:9px;line-height:1.6;color:#85909B;text-align:center;padding:0 10px}
+@media(max-width:520px){.career-hero{padding:21px}.career-card{padding:16px}.career-stage-copy small{font-size:9px}.career-energy-row{align-items:flex-start;flex-direction:column}.career-position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
