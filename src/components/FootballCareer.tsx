@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 type CareerSave = { playerName:string; position:string; stage:number; skills:{shooting:number;passing:number;speed:number;stamina:number}; completed:string[]; energy:number; created:boolean };
 const STORAGE_KEY = "kara-football-career-v1";
