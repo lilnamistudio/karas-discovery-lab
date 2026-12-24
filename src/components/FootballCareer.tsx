@@ -30,7 +30,6 @@ export default function FootballCareer({onReward}:{onReward:(xp:number,coins:num
   const completedCount=save.completed.length;
   const currentStage=stages[save.stage];
   const activeDrill=drills[selected];
-  const unlocked=useMemo(()=>stages.filter((s,i)=>i===0||completedCount>=s.need).length,[completedCount]);
   function createPlayer(){setSave(s=>({...s,playerName:nameDraft.trim()||"Kara",position:positionDraft,created:true}));}
   function completeDrill(){
     if(choice===null)return;
