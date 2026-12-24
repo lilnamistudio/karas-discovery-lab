@@ -30,21 +30,21 @@ export default function FootballCareer({onReward}:{onReward:(xp:number,coins:num
     return ()=>{window.clearInterval(timer);window.clearInterval(keeper);};
   },[status,save.level]);
   function startMatch(){
-    setScore(0);setTimeLeft(60);setPlayer({x:50,y:82});setBall({x:50,y:78});setKeeperX(50);keeperDirection.current=1;setLastAction("KICK OFF");setMessage("Pertandingan dimulai! Dekati bola dan cari ruang untuk menembak.");setStatus("playing");
+    setScore(0);setTimeLeft(60);setPlayer({x:50,y:82});setBall({x:50,y:78});setKeeperX(50);keeperDirection.current=1;setMessage("Pertandingan dimulai! Dekati bola dan cari ruang untuk menembak.");setStatus("playing");
   }
   function move(dx:number,dy:number){
     if(status!=="playing")return;
     setPlayer(p=>{const next={x:clamp(p.x+dx,8,92),y:clamp(p.y+dy,22,91)};setBall(b=>{const distance=Math.hypot(b.x-p.x,b.y-p.y);return distance<13?{x:next.x,y:next.y-4}:b;});return next;});
-    setLastAction("DRIBBLING");
+    
   }
   function shoot(){
     if(status!=="playing")return;
     const distance=Math.hypot(ball.x-player.x,ball.y-player.y);
-    if(distance>15){setMessage("Bola masih jauh! Gerakkan pemain mendekati bola dulu. ⚽");setLastAction("CHASE THE BALL");return;}
-    if(player.y>65){setMessage("Masih terlalu jauh dari gawang! Giring bola melewati pemain bertahan dulu.");setLastAction("KEEP DRIBBLING");return;}
+    if(distance>15){setMessage("Bola masih jauh! Gerakkan pemain mendekati bola dulu. ⚽");return;}
+    if(player.y>65){setMessage("Masih terlalu jauh dari gawang! Giring bola melewati pemain bertahan dulu.");return;}
     const blocked=Math.abs(ball.x-keeperX)<(10+Math.min(save.level,15)*.45);
-    if(blocked){setMessage("DITANGKAP KIPER! 😮 Coba arahkan tembakan ke sisi gawang yang kosong.");setLastAction("SAVED");setBall({x:50,y:player.y-5});return;}
-    const nextScore=score+1;setScore(nextScore);setLastAction("GOOOAL!");
+    if(blocked){setMessage("DITANGKAP KIPER! 😮 Coba arahkan tembakan ke sisi gawang yang kosong.");setBall({x:50,y:player.y-5});return;}
+    const nextScore=score+1;setScore(nextScore);
     if(nextScore>=target){
       setStatus("won");setSave(s=>({...s,level:s.level+1,wins:s.wins+1,played:s.played+1}));
       onReward(20+Math.min(save.level,10)*2,10+Math.min(save.level,10));
