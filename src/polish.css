@@ -879,3 +879,53 @@ img{max-width:100%}
 .career-answer-list{display:grid;gap:7px}.career-answer-list button{padding:11px;text-align:left;background:#fff;color:#34495E;border:1px solid #DDE5EC;box-shadow:none;font-size:11px}.career-answer-list button.selected{border:2px solid #5B91C9;background:#EAF3FC}
 .career-feedback{font-size:11px;line-height:1.6;color:#416B55}.career-feedback small{color:#718093}.career-energy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;font-size:11px;color:#53677B}.career-finish{margin-top:14px;padding:16px;border-radius:15px;background:#FFF4D8;text-align:center;color:#6B582E}.career-finish>h3{margin:4px}.career-disclaimer{font-size:9px;line-height:1.6;color:#85909B;text-align:center;padding:0 10px}
 @media(max-width:520px){.career-hero{padding:21px}.career-card{padding:16px}.career-stage-copy small{font-size:9px}.career-energy-row{align-items:flex-start;flex-direction:column}.career-position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Football Simulator — playable pitch and touch controls */
+.football-sim{max-width:900px;margin:0 auto}
+.career-sim-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.career-sim-stats>div{display:grid;gap:4px;padding:13px;border:1px solid #E8E2D7;border-radius:15px;background:#fff}
+.career-sim-stats small{font-size:8px;font-weight:900;letter-spacing:1px;color:#8291A0}
+.career-sim-stats b{font-size:21px;color:#243B53}
+.career-sim-stats span{font-size:9px;color:#718093}
+.career-match-card{padding:clamp(12px,3vw,22px)}
+.career-match-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.career-match-heading h2{margin:4px 0 0}
+.career-timer{padding:8px 12px;border-radius:12px;background:#243B53;color:#fff;font-size:15px;font-weight:1000;font-variant-numeric:tabular-nums}
+.career-pitch{position:relative;width:100%;max-width:460px;aspect-ratio:320/440;margin:16px auto 10px;overflow:hidden;border:5px solid #fff;border-radius:15px;background:repeating-linear-gradient(0deg,#78B987 0%,#78B987 12.5%,#70AE80 12.5%,#70AE80 25%);box-shadow:0 5px 18px #263c4b22,inset 0 0 0 2px #ffffffaa}
+.career-pitch:before{content:"";position:absolute;inset:3% 5%;border:2px solid #ffffffbd;border-radius:2px;pointer-events:none}
+.career-pitch-line.halfway{position:absolute;top:50%;left:5%;right:5%;border-top:2px solid #ffffffbd}
+.career-center-circle{position:absolute;width:29%;aspect-ratio:1;border:2px solid #ffffffbd;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.career-goal{position:absolute;left:34%;top:1%;width:32%;height:8%;border:3px solid #fff;border-bottom:0;background:#ffffff38;text-align:center;color:#fff;font-size:24px;line-height:1}
+.career-goalkeeper,.career-defender,.career-player,.career-ball{position:absolute;z-index:3;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease}
+.career-goalkeeper{top:11%;font-size:clamp(19px,5vw,27px);filter:drop-shadow(0 2px 1px #315)}
+.career-defender{top:43%;font-size:clamp(20px,5vw,27px);filter:drop-shadow(0 2px 1px #315)}
+.career-defender.defender-right{top:35%}
+.career-player{z-index:5;display:grid;justify-items:center;gap:0;font-size:clamp(25px,7vw,38px);filter:drop-shadow(0 2px 2px #234)}
+.career-player small{padding:2px 5px;border-radius:5px;background:#fff;color:#243B53;font-size:8px;font-weight:900;white-space:nowrap}
+.career-ball{z-index:4;font-size:clamp(16px,4vw,22px);filter:drop-shadow(0 2px 1px #234)}
+.career-pitch-label{position:absolute;top:12%;left:0;right:0;text-align:center;color:#fff;font-size:8px;font-weight:1000;letter-spacing:2px;text-shadow:0 1px 2px #345}
+.career-scoreboard{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px;border-radius:11px;background:#F0F5FA;color:#53677B;font-size:9px;font-weight:800}
+.career-scoreboard b{font-size:16px;color:#243B53;font-variant-numeric:tabular-nums}
+.career-game-message{min-height:44px;margin:12px 0;padding:11px 13px;border-radius:11px;background:#FFF7E6;color:#715A2E;font-size:11px;line-height:1.6}
+.career-game-controls{display:flex;justify-content:center;align-items:center;gap:clamp(22px,8vw,60px);padding:8px 0}
+.career-dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,40px);gap:4px;justify-items:center;align-items:center}
+.career-dpad button{width:42px;height:38px;padding:0;border:1px solid #D5E0E8;border-radius:10px;background:#EAF2F8;color:#315E86;font-size:17px;font-weight:1000;box-shadow:0 3px 0 #CFDCE7;touch-action:manipulation}
+.career-dpad button:active{transform:translateY(2px);box-shadow:none}
+.career-dpad button:disabled{opacity:.5}
+.career-dpad-center{background:#F8F5ED!important;color:#A18A60!important;box-shadow:none!important}
+.career-shoot{display:grid;justify-items:center;gap:4px;min-width:105px;min-height:92px;padding:12px;border:0;border-radius:18px;background:#E8B64F;color:#4C3B17;font-size:12px;font-weight:1000;box-shadow:0 4px 0 #C39131;touch-action:manipulation}
+.career-shoot span{font-size:30px}
+.career-shoot:disabled{opacity:.5}
+.career-control-hint{text-align:center;color:#8794A0;font-size:9px;line-height:1.5;margin:8px 0}
+.career-play-button{display:block;width:100%;padding:15px;font-size:14px}
+.career-result{margin-top:14px;padding:17px;border-radius:15px;background:#FFF4D8;text-align:center;color:#6B582E}
+.career-result>div{font-size:35px}.career-result h3{margin:4px 0;color:#59451D}.career-result p{font-size:11px;line-height:1.6}
+.career-win{background:#EAF5EA;color:#3D6948}.career-win h3{color:#315E3C}
+.career-forfeit{display:block;margin:12px auto 0;padding:7px 10px;border:0;background:transparent;color:#9B7D7D;font-size:10px;box-shadow:none}
+.career-how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.career-how-grid>div{padding:12px;border-radius:12px;background:#F7F9FA}
+.career-how-grid b{font-size:11px;color:#304D66}.career-how-grid p{margin:5px 0 0;font-size:10px;line-height:1.55;color:#718093}
+.career-career-footer>p{font-size:11px;line-height:1.6;color:#718093}
+.career-career-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.career-career-metrics span{padding:7px 9px;border-radius:9px;background:#F0F5FA;color:#53677B;font-size:10px;font-weight:800}
+@media(max-width:430px){.career-sim-stats>div{padding:10px 8px}.career-sim-stats b{font-size:18px}.career-sim-stats span{font-size:8px}.career-dpad{grid-template-columns:repeat(3,39px);grid-template-rows:repeat(3,36px)}.career-dpad button{width:37px;height:34px}.career-shoot{min-width:94px;min-height:85px}.career-how-grid{grid-template-columns:1fr}}
