@@ -21,7 +21,6 @@ export default function FootballCareer({onReward}:{onReward:(xp:number,coins:num
   const [score,setScore]=useState(0);
   const [timeLeft,setTimeLeft]=useState(60);
   const [message,setMessage]=useState("Tekan PLAY MATCH untuk mulai. Gerakkan pemain mendekati bola, lewati lawan, lalu tembak!");
-  const [lastAction,setLastAction]=useState("READY");
   const target=targetFor(save.level);
   useEffect(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(save));}catch{}},[save]);
   useEffect(()=>{
